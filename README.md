@@ -1,25 +1,32 @@
-  # CityUHK Between-Class Accessible Route Planner
+# CityUHK Between-Class Accessible Route Planner
 
-DSC5003 Track 1 · 课间无障碍路线与赶课评估
+DSC5003 Track 1 · Database Application Development
 
-结合 CityUHK 公开课程节次、场地和路网证据，比较普通步行与无台阶路线候选，并用课间间隔和预计行程时间区间评估能否赶到下一节课。资料不足时，界面显示无法确认路线。候选路线会标明证据强度与时间模型假设。
+This project combines publicly available CityUHK class meetings, teaching venues, and documented campus connections to help students estimate whether they can reach their next class on time. It compares standard walking routes and candidate step-free routes, then compares the estimated travel-time range with the break between classes. If the available evidence cannot establish a route, the application explains that the route could not be confirmed. Route results show the supporting evidence and the assumptions used to estimate travel time.
 
-## 仓库目录
+## Repository structure
 
-| 目录 | 用途 |
+| Directory | Contents |
 | --- | --- |
-| `frontend/` | React 界面 |
-| `backend/` | FastAPI、NetworkX 路线与时间评估 |
-| `database/` | PostgreSQL 迁移、约束和示例 SQL |
-| `data/` | 真实节次、场地和路网样本，以及来源清单 |
-| `scripts/` | 数据导入、校验与合成实验数据生成 |
-| `tests/` | 路线、API、数据库与端到端测试 |
-| `docs/` | API 契约、ER 图、架构和交付资料 |
+| `frontend/` | React interface |
+| `backend/` | FastAPI services and NetworkX routing and travel-time estimates |
+| `database/` | PostgreSQL migrations, constraints, and example SQL queries |
+| `data/` | Class meeting, venue, and route samples with a source register |
+| `scripts/` | Data import, validation, and synthetic benchmark data generation |
+| `tests/` | Routing, API, database, and end-to-end tests |
+| `docs/` | API contract, ER diagram, architecture, and submission materials |
 
-## 小组协作
+## Team workflow
 
-从 `main` 开任务分支，通过 PR 关联 Issue（例如 `Closes #12`），由 M1 审阅并集成。提交数据时在 `data/sources.yaml` 记录出处、版本或页码及核对日期；真实样本和合成数据分开存放。账号凭据、登录会话与个人课表请保留在仓库之外。
+Create a task branch from `main` and link the pull request to its issue. M1 reviews and integrates pull requests. Record the source, version or page number, and verification date in `data/sources.yaml`. Keep real samples and synthetic data separate. Keep account credentials, login sessions, and personal timetables out of the repository.
 
-11 月 24 日确认字段与接口，11 月 27 日跑通首条端到端流程，11 月 30 日功能冻结，12 月 4 日验证从空环境复现。组内提交目标为 12 月 5 日，课程截止为 12 月 6 日 23:59。
+- November 24: Confirm data fields and API contracts.
+- November 27: Verify the first end-to-end flow.
+- November 30: Freeze features.
+- December 4: Verify setup and execution from a clean environment.
+- December 5: Internal submission target.
+- December 6 at 23:59: Course submission deadline.
 
-项目处于初始化阶段。服务接入后在本页补充启动、导入、测试和演示命令。
+## Running the application
+
+The project is in its initialization stage. Setup, data import, test, and demo commands will be documented here once the services are integrated.
