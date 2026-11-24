@@ -1,5 +1,5 @@
 {
-  "schema_version": "m2-catalog-1.0",
+  "schema_version": "0.8-alternative-handover",
   "sources": [
     {
       "source_id": "SRC-001",
@@ -24,6 +24,17 @@
       "reliability_notes": "Downloaded the 12-page PDF and visually checked pages 2, 4, 5, 6 and 9. Simplified diagrams support topological inference but do not provide every room identifier or complete step-free evidence.",
       "sha256": "33ddcba22ee7f9345e88771e4a68328ebc0ebb874c0942a13de72a1cb9865f82",
       "sha256_note": "SHA-256 identifies the reviewed original evidence file. PDFs and images are not copied into this batch. The existing course workbook remains at the repository root."
+    },
+    {
+      "source_id": "SRC-003",
+      "title": "Way-finding System on Campus",
+      "url": "https://www.cityu.edu.hk/visit/way-finding-system-on-campus",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted extraction for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Checks building names, gathering points and room-number conventions. Gathering-point letters do not establish exact entrances or floor connections."
     },
     {
       "source_id": "SRC-004",
@@ -116,6 +127,61 @@
       "reliability_notes": "The indexed official event photo shows LI-3508 CHAN TAI HO THEATRE on the lectern. The 2024 photo differs from a name used on another 2026 orientation page. The later formal FMO directory, SRC-024, independently supports the Chan Tai Ho display name. External corridor access remains inferred."
     },
     {
+      "source_id": "SRC-011",
+      "title": "CEACOP How to get here",
+      "url": "https://www.cityu.edu.hk/ceacop/map/CEACOP_map.aspx",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted source review for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Route steps were read through the official search index; direct retrieval returned 403. Explicit stairs and L5/L6 to Floor 5. Undated and potentially old; not field-verified."
+    },
+    {
+      "source_id": "SRC-012",
+      "title": "SEN Support Services accessible facilities",
+      "url": "https://www.cityu.edu.hk/en/sensupport/supporting-students-sen/support-services",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted source review for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Accessible Facilities lists facility categories and an arranged shuttle service, not segment-by-segment step-free routes."
+    },
+    {
+      "source_id": "SRC-013",
+      "title": "Ways to access special buildings legacy attachment",
+      "url": "https://www.cityu.edu.hk/sensupport/system/files/2020-06/File%206_facilities_ways_access_0.pdf",
+      "source_type": "pdf",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted source review for M2",
+      "verification_status": "unavailable",
+      "reliability_notes": "The legacy attachment redirected to the school 404 page. No route contents were retrieved; not route evidence."
+    },
+    {
+      "source_id": "SRC-014",
+      "title": "FMO Frequently Asked Questions",
+      "url": "https://www.cityu.edu.hk/fmo/default.aspx?PageID=faq",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted source review for M2",
+      "verification_status": "checked",
+      "reliability_notes": "The official search index states general opening hours of 0700-2300 and no public campus access. This does not establish each room or passage opening time."
+    },
+    {
+      "source_id": "SRC-015",
+      "title": "Conference Floor Plan",
+      "url": "https://www.cityu.edu.hk/casm/conference/conference-information/conference-floor-plan",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted source review for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Official conference floor-plan page lists LI Floor 1, Floor 2 and Ground Floor plans as TBC; no detailed room-labelled plans obtained."
+    },
+    {
       "source_id": "SRC-016",
       "title": "iWEM 2025 program book venue maps",
       "url": "https://www.ee.cityu.edu.hk/skltmw/iwem2025/iWEM2025_program_book_7July2025.pdf",
@@ -125,6 +191,63 @@
       "extracted_by": "Codex assisted source review for M2",
       "verification_status": "checked",
       "reliability_notes": "Downloaded the 96-page program book and visually checked page 93. The map shows LI3505, LI3614 and lifts L5/L6, but does not label LI2505. Do not substitute room 2513 or 2614 for 2505."
+    },
+    {
+      "source_id": "SRC-017",
+      "title": "MNE laboratories and LI sixth-floor map",
+      "url": "https://www.cityu.edu.hk/en/mne/research--laboratories/laboratories",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted source review for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Reviewed the linked sixth-floor laboratory map: labels 6502-6506, not timetable room 6606. Map filename refers to 2020; page updated 2026-08-06."
+    },
+    {
+      "source_id": "SRC-018",
+      "title": "CASM 2026 AC3 to AC2 photo route guide",
+      "url": "https://www.cityu.edu.hk/casm/-/media/project/cityuhk/academic/casm/conference/conference-information/ac3-to-ac2.pdf?rev=3a13b9c93dc7446f837e0bfc1fe69207&hash=2D26726F55B3247165509DC53EF1CA1E",
+      "source_type": "pdf",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted source review for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Five-page official guide reviewed. Lift from left of LAU Floor 5 conference hall to Floor 3, then glass doors toward LI Ground Floor/Flow Centre. Not proof of full step-free access. Do not merge unnumbered lift groups without identity evidence.",
+      "local_file": "evidence/CASM_AC3_to_AC2.pdf",
+      "sha256": "d5c5120d0d43cd7a759b29fd4e37ac93e55ba0b3867422327cda645ea3556d53",
+      "local_file_status": "Evidence retained in the local M2 master folder; not bundled in this review package.",
+      "evidence_bundle_status": "Referenced original evidence is not included in this review archive."
+    },
+    {
+      "source_id": "SRC-019",
+      "title": "User-supplied complete CityUHK between-class route project plan",
+      "url": null,
+      "source_type": "user_supplied_project_plan",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "verification_status": "checked",
+      "reliability_notes": "User-supplied project plan establishes task scope and proposed unknown-result/time-model conventions. M2 excludes field verification. This is project context, not evidence of campus connectivity.",
+      "original_file_sha256": "78a246224773149e005e5748697ca343f366175f59c6278786ad939401cdd7e2"
+    },
+    {
+      "source_id": "SRC-020",
+      "title": "CALAS research group: Prof. Wayne Luk Visits CALAS",
+      "url": "https://cityuhk-calas.github.io/news/26-11-18-prof-wayne-luk-visit/",
+      "source_type": "research_group_webpage",
+      "version": "2026-11-18",
+      "accessed_on": "2026-11-24",
+      "verification_status": "checked",
+      "reliability_notes": "Research-group photo alternative text identifies ICP UG-101. Independent public corroboration, not the official room directory; no route or step-free evidence. ICP is excluded from this core 133-venue catalogue."
+    },
+    {
+      "source_id": "SRC-021",
+      "title": "ISEA2016 exhibition catalogue historical CMC floor plans",
+      "url": "https://www.isea-symposium-archives.org/wp-content/uploads/2019/03/ISEA2016_Catalogue.pdf",
+      "source_type": "conference_archive_pdf",
+      "version": "2016",
+      "accessed_on": "2026-11-24",
+      "verification_status": "not_retrieved",
+      "reliability_notes": "Search index mentions historical CMC Floor 8 and M8061 on printed pages 306-307. Original PDF returned 403 and was not reviewed. Lead only, not verified connection evidence."
     },
     {
       "source_id": "SRC-022",
@@ -139,6 +262,16 @@
       "sha256_note": "SHA-256 identifies the reviewed original evidence file. PDFs and images are not copied into this batch. The existing course workbook remains at the repository root."
     },
     {
+      "source_id": "SRC-023",
+      "title": "SGS Examination Timetable and official seating-plan links",
+      "url": "https://www.cityu.edu.hk/en/sgs/student/masters/exam/timetable",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "verification_status": "checked",
+      "reliability_notes": "Official SGS page links the LI seating plan on www.cityu.edu.hk. A seating plan does not establish external access."
+    },
+    {
       "source_id": "SRC-024",
       "title": "FMO signed-in University Venues / Lecture Theatres",
       "url": "https://www.cityu.edu.hk/fmo/studentlan/default.aspx?PageID=lt&Lang=eng",
@@ -147,6 +280,16 @@
       "accessed_on": "2026-11-24",
       "verification_status": "checked",
       "reliability_notes": "Reviewed the signed-in University Venues > Classrooms and Lecture Theatres > Lecture Theatres page. Lists LI2505 on Floor 2 with 213 seats; attachments contain internal seating plans, not external corridor or lift connections. Identifies LI3508 as Chan Tai Ho Lecture Theatre and LI3505 as Joseph Lee Hall. Enquiries: FMO Help Desk, 3442 8833, fmrmbook@cityu.edu.hk. No enquiry, application or booking was submitted."
+    },
+    {
+      "source_id": "SRC-025",
+      "title": "FMO Way-finding System and Online Services",
+      "url": "https://www.cityu.edu.hk/fmo/default.aspx?PageID=wayfinding",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "verification_status": "checked",
+      "reliability_notes": "Wayfinding redirects to the general campus page; reviewed online services pages did not expose a complete room-labelled plan download. This does not imply that no internal plans exist."
     }
   ]
 }

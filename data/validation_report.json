@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "reviewed_on": "2026-11-24",
+  "scope": "Local documentary-data handover; not field verification, database import or API integration.",
+  "counts": {
+    "venues": 133,
+    "aliases": 18,
+    "nodes": 89,
+    "directed_edges": 171,
+    "sources_and_leads": 25,
+    "coverage_issues": 123,
+    "cases": 30
+  },
+  "node_evidence_counts": {
+    "inferred": 61,
+    "official": 28
+  },
+  "edge_evidence_counts": {
+    "inferred": 166,
+    "not_step_free": 5
+  },
+  "step_status_counts": {
+    "unknown": 124,
+    "true": 5,
+    "false": 42
+  },
+  "case_status_counts": {
+    "candidate_path": 17,
+    "insufficient_data": 11,
+    "same_room": 2
+  },
+  "checks": {
+    "unique_primary_keys": true,
+    "node_and_edge_foreign_keys": true,
+    "all_source_references_registered": true,
+    "gap_foreign_keys": true,
+    "candidate_paths_have_existing_directed_edges": true,
+    "candidate_path_model_sums_match_snapshot": true,
+    "unknown_route_times_are_null": true,
+    "non_readme_files_have_no_chinese_characters": true,
+    "venues_identical_to_prior_review": true,
+    "aliases_identical_to_prior_review": true
+  },
+  "limitations": [
+    "No complete confirmed step-free routes are claimed.",
+    "Most connections are inferred; static evidence cannot establish live access.",
+    "Assumed timing ranges are not measurements or confidence intervals.",
+    "Original evidence attachments are not bundled.",
+    "Supplementary cases are not a verified timetable dataset."
+  ],
+  "sha256": {
+    "coverage_gaps.csv": "bb00da839edb0930e5654a06d81c7b8795d4351866f5470bb9b50bdd0b65df0c",
+    "demo_cases.json": "9594d36acf8904efd26c1b456b5f4515f764f7ddb203633ef9c227bca67b09f3",
+    "field_dictionary.md": "e24d93d29f7c194504b23080b6728fb0c2fe58c450dd090353fd968dfae5861a",
+    "README.md": "c31e8d110e8f00466c7bf2d14ce33ed4c512389561cfc57649f1a305f3640be4",
+    "route_edges.csv": "e3c6b706a950570e5be17d6294530adc1e12ef153d5735516c84875e96d32e27",
+    "route_nodes.csv": "be9b317b417d81a0cb20c16eda9dd2a0d6b5268fdd8347bcf05737f2f8e87b43",
+    "sources.yaml": "7cc7c1e902e29549be07edda00fd3323164bd945190a714ad5fcd2694e980229",
+    "time_model.json": "68ee3f788ec927669fcb4c65d6feee8fbde88db25b24cb0c3b5659fd98227432",
+    "venues.csv": "52b3c2ea8ff2006c8757a0c0d6939b9050b30edb4ba1f9d8065f1a900324c728",
+    "venue_aliases.csv": "6144de2c0eb79a1b7c2e7e29b868b06cf8f3a8d22673cca7353582479c425747"
+  },
+  "package_layout": "All 11 handover files are stored together in the repository data directory."
+}
