@@ -1,0 +1,152 @@
+{
+  "schema_version": "m2-catalog-1.0",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "Lecture Theatre & Classrooms",
+      "url": "https://www.cityu.edu.hk/csc/lt/",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted extraction for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Reviewed the four-building tables and the LT401 footnote in the browser. The tables contain 129 entries while the introduction states 118; this discrepancy is recorded in the full local gap register. Supports venue and floor listings, not doorway or corridor access."
+    },
+    {
+      "source_id": "SRC-002",
+      "title": "Campus Directory",
+      "url": "https://www.cityu.edu.hk/cdo/download/CampusDirectory.pdf",
+      "source_type": "pdf",
+      "version": "2026-09-07",
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted extraction for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Downloaded the 12-page PDF and visually checked pages 2, 4, 5, 6 and 9. Simplified diagrams support topological inference but do not provide every room identifier or complete step-free evidence.",
+      "sha256": "33ddcba22ee7f9345e88771e4a68328ebc0ebb874c0942a13de72a1cb9865f82",
+      "sha256_note": "SHA-256 identifies the reviewed original evidence file. PDFs and images are not copied into this batch. The existing course workbook remains at the repository root."
+    },
+    {
+      "source_id": "SRC-004",
+      "title": "Course Sections Workbook",
+      "url": "https://github.com/shirleyalfreda/cityuhk-between-class-route/blob/main/%E8%AF%BE%E7%A8%8B%E8%8A%82%E6%AC%A1.xlsx",
+      "source_type": "xlsx",
+      "version": "repository file checked 2026-11-24",
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted extraction for M2",
+      "verification_status": "checked",
+      "reliability_notes": "The repository workbook was last committed on 2026-11-24 at 02:31 GMT+8. Checked 40 sections, 47 meeting records and 30 cases. Original timetable query sources, term and retrieval dates remain for M3 to supply. Internal consistency does not independently verify the actual class schedule.",
+      "sha256": "b07564ccd525b03cf7b0b0314a9d5707c7bebd15aed94c0095ce57f43384ee12",
+      "repository_file": "../%E8%AF%BE%E7%A8%8B%E8%8A%82%E6%AC%A1.xlsx",
+      "sha256_note": "SHA-256 identifies the reviewed original evidence file. PDFs and images are not copied into this batch. The existing course workbook remains at the repository root.",
+      "repository_file_encoding": "Percent-encoded UTF-8. Decode this relative path before filesystem access; the existing repository file has not been renamed."
+    },
+    {
+      "source_id": "SRC-005",
+      "title": "Use of AV Facility",
+      "url": "https://www.cityu.edu.hk/csc/deptweb/services/avsupport/avsFac.htm",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted extraction for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Reviewed AV guide types 41, 44 and 51 in the browser to verify LI4412, G7510, B7520 and their floors; types 54-56 were also checked for venue categories."
+    },
+    {
+      "source_id": "SRC-006",
+      "title": "Location and Floor Plan",
+      "url": "https://www.cityu.edu.hk/csc/deptweb/about/location.htm",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted extraction for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Visually checked the LI Floor 4, YEUNG Floor 7 and LI Floor 3 images. Room areas and lift labels are visible, but exact thresholds and complete step-free paths are not established. The LI Floor 4 image was retained locally; public URLs are listed for the other images.",
+      "sha256": "d255b0b0b3cc0488870431c1b4b2596471720145900a8c3367ef8731e5eb4aac",
+      "image_urls": [
+        "https://www.cityu.edu.hk/csc/deptweb/about/img/AC2-4F.png",
+        "https://www.cityu.edu.hk/csc/deptweb/about/img/YEUNG-7F.png",
+        "https://www.cityu.edu.hk/csc/deptweb/about/img/AC2-3F.png"
+      ],
+      "sha256_note": "SHA-256 identifies the reviewed original evidence file. PDFs and images are not copied into this batch. The existing course workbook remains at the repository root."
+    },
+    {
+      "source_id": "SRC-007",
+      "title": "EE Laboratory Location Maps",
+      "url": "https://www.ee.cityu.edu.hk/-/media/project/cityuhk/academic/ee/current_students/students_facilities/2026-08/ee_labs_location_map_2026_rev-3.pdf?hash=44011ECFA4E9DF0E1B86C0B27716760C&rev=ea2b2e91712c4440a230b2c084cf8a53",
+      "source_type": "pdf",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted extraction for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Downloaded the three-page PDF and checked the venue list on page 1 and the plan on page 2. LAU 15-231 is the Applied Electromagnetics Laboratory. Pages 1 and 3 identify ICP as the Tsim Sha Tsui site; this official document did not independently confirm the UG-101 room identifier.",
+      "sha256": "b60fb5469b3104ea4dc4eedbe0e68afe0903429152cc2c1ad76d51b74a33f968",
+      "sha256_note": "SHA-256 identifies the reviewed original evidence file. PDFs and images are not copied into this batch. The existing course workbook remains at the repository root."
+    },
+    {
+      "source_id": "SRC-008",
+      "title": "Commonly Used Examination Venues",
+      "url": "https://www.cityu.edu.hk/arro/exam/exam_ttbl.htm",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted extraction for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Opened the official ARRO page and expanded its venue table to check the LI1503 name, floor and room listings. Initial FMO seating-plan downloads failed; the LI seating plan was subsequently obtained through the SGS link, as documented in SRC-022. The seating plan does not establish corridor access."
+    },
+    {
+      "source_id": "SRC-009",
+      "title": "CAH Departmental Orientation 2026",
+      "url": "https://www.cah.cityu.edu.hk/en/events/2026/orientation_2026",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted source review for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Explicitly recommends lifts L3/L4 for LI1507 and lifts L5/L6 for LI3505 and LI3614. The orientation took place in August 2026; current access restrictions remain unknown."
+    },
+    {
+      "source_id": "SRC-010",
+      "title": "CCCL Law and Political Economy event report",
+      "url": "https://www.cityu.edu.hk/slw/lib/doc/CCCL/2024_9_17/17_9_2024_EN_Law%20and%20Political%20Economy%20in%20China%27s%20New%20Era%20%2817%20September%202024%29.pdf",
+      "source_type": "pdf",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted source review for M2",
+      "verification_status": "checked",
+      "reliability_notes": "The indexed official event photo shows LI-3508 CHAN TAI HO THEATRE on the lectern. The 2024 photo differs from a name used on another 2026 orientation page. The later formal FMO directory, SRC-024, independently supports the Chan Tai Ho display name. External corridor access remains inferred."
+    },
+    {
+      "source_id": "SRC-016",
+      "title": "iWEM 2025 program book venue maps",
+      "url": "https://www.ee.cityu.edu.hk/skltmw/iwem2025/iWEM2025_program_book_7July2025.pdf",
+      "source_type": "pdf",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "extracted_by": "Codex assisted source review for M2",
+      "verification_status": "checked",
+      "reliability_notes": "Downloaded the 96-page program book and visually checked page 93. The map shows LI3505, LI3614 and lifts L5/L6, but does not label LI2505. Do not substitute room 2513 or 2614 for 2505."
+    },
+    {
+      "source_id": "SRC-022",
+      "title": "FMO Seating Plan for LI Lecture Theatres",
+      "url": "https://www.cityu.edu.hk/fmo/studentlan/download/ltseatingplanAC2.pdf",
+      "source_type": "pdf",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "verification_status": "checked",
+      "sha256": "202c863964be1a64ea24a21c33ea164133eb9dc2aed33eb425da7c1f47006599",
+      "reliability_notes": "Accessed via the official SGS page. An SSO callback error occurred, but reopening the original attachment succeeded. Extracted text from all 11 PDF pages and visually checked LI2505 on page 5. Shows internal seating and doorways, not external corridors, lifts, thresholds or current access restrictions. No version date is stated. Login sessions are not included.",
+      "sha256_note": "SHA-256 identifies the reviewed original evidence file. PDFs and images are not copied into this batch. The existing course workbook remains at the repository root."
+    },
+    {
+      "source_id": "SRC-024",
+      "title": "FMO signed-in University Venues / Lecture Theatres",
+      "url": "https://www.cityu.edu.hk/fmo/studentlan/default.aspx?PageID=lt&Lang=eng",
+      "source_type": "webpage",
+      "version": null,
+      "accessed_on": "2026-11-24",
+      "verification_status": "checked",
+      "reliability_notes": "Reviewed the signed-in University Venues > Classrooms and Lecture Theatres > Lecture Theatres page. Lists LI2505 on Floor 2 with 213 seats; attachments contain internal seating plans, not external corridor or lift connections. Identifies LI3508 as Chan Tai Ho Lecture Theatre and LI3505 as Joseph Lee Hall. Enquiries: FMO Help Desk, 3442 8833, fmrmbook@cityu.edu.hk. No enquiry, application or booking was submitted."
+    }
+  ]
+}
