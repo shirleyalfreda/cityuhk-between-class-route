@@ -1,0 +1,8 @@
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+networkx>=3.0
+pydantic>=2.0,<3.0
+httpx>=0.26          # required by starlette's TestClient
+pytest>=7.4
+# Optional: PostgreSQL-backed repository (ROUTE_DATA_SOURCE=postgres). Not needed for CSV mode.
+# psycopg[binary]>=3.1
