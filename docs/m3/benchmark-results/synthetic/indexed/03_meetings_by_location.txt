@@ -1,0 +1,96 @@
+Dataset: synthetic
+Index phase: indexed
+Returned rows during warm-up: 50
+First up to 3 rows (JSON):
+[
+  {
+    "meeting_id": "SYN-M0002001",
+    "course_code": "SY0001",
+    "crn": "1002001",
+    "section_code": "SYN2001",
+    "term_id": "SYNTHETIC-TERM",
+    "weekday": 1,
+    "start_date": "2026-08-31",
+    "end_date": "2026-12-05",
+    "start_time": "09:00:00",
+    "end_time": "10:50:00",
+    "raw_building_code": "SYNB01",
+    "raw_room_code": "SYN-R0000001",
+    "raw_floor_label": "1F",
+    "venue_id": "SYN-V0000001",
+    "source_locator": "generated:meeting:2001",
+    "source_id": "SRC-SYN"
+  },
+  {
+    "meeting_id": "SYN-M0008001",
+    "course_code": "SY0001",
+    "crn": "1008001",
+    "section_code": "SYN8001",
+    "term_id": "SYNTHETIC-TERM",
+    "weekday": 1,
+    "start_date": "2026-08-31",
+    "end_date": "2026-12-05",
+    "start_time": "09:00:00",
+    "end_time": "10:50:00",
+    "raw_building_code": "SYNB01",
+    "raw_room_code": "SYN-R0000001",
+    "raw_floor_label": "1F",
+    "venue_id": "SYN-V0000001",
+    "source_locator": "generated:meeting:8001",
+    "source_id": "SRC-SYN"
+  },
+  {
+    "meeting_id": "SYN-M0014001",
+    "course_code": "SY0001",
+    "crn": "1014001",
+    "section_code": "SYN14001",
+    "term_id": "SYNTHETIC-TERM",
+    "weekday": 1,
+    "start_date": "2026-08-31",
+    "end_date": "2026-12-05",
+    "start_time": "09:00:00",
+    "end_time": "10:50:00",
+    "raw_building_code": "SYNB01",
+    "raw_room_code": "SYN-R0000001",
+    "raw_floor_label": "1F",
+    "venue_id": "SYN-V0000001",
+    "source_locator": "generated:meeting:14001",
+    "source_id": "SRC-SYN"
+  }
+]
+
+SQL actually executed:
+-- The raw location remains searchable even when venue_id is NULL (e.g. ICP / UG-101).
+WITH params AS (
+    SELECT 'SYNB01'::text AS building_code, 'SYN-R0000001'::text AS room_code
+)
+SELECT m.meeting_id, s.course_code, s.crn, s.section_code, s.term_id,
+       m.weekday, m.start_date, m.end_date, m.start_time, m.end_time,
+       m.raw_building_code, m.raw_room_code, m.raw_floor_label, m.venue_id,
+       m.source_locator, b.source_id
+FROM cityu.meetings AS m
+JOIN cityu.sections AS s ON s.section_id = m.section_id
+JOIN cityu.data_batches AS b ON b.batch_id = s.batch_id
+CROSS JOIN params AS p
+WHERE m.raw_building_code = p.building_code
+  AND m.room_code_normalized = cityu.normalize_room(p.room_code)
+ORDER BY m.weekday, m.start_time, m.meeting_id;
+
+EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT):
+Nested Loop  (cost=0.98..42.27 rows=3 width=168) (actual time=0.019..0.195 rows=50 loops=1)
+  Buffers: shared hit=353
+  ->  Nested Loop  (cost=0.83..41.77 rows=3 width=152) (actual time=0.015..0.162 rows=50 loops=1)
+        Buffers: shared hit=253
+        ->  Index Scan using idx_meetings_location on meetings m  (cost=0.42..16.47 rows=3 width=111) (actual time=0.008..0.038 rows=50 loops=1)
+              Index Cond: ((raw_building_code = 'SYNB01'::text) AND (room_code_normalized = 'SYN-R0000001'::text))
+              Buffers: shared hit=53
+        ->  Index Scan using sections_pkey on sections s  (cost=0.42..8.44 rows=1 width=67) (actual time=0.002..0.002 rows=1 loops=50)
+              Index Cond: (section_id = m.section_id)
+              Buffers: shared hit=200
+  ->  Index Scan using data_batches_pkey on data_batches b  (cost=0.15..0.17 rows=1 width=64) (actual time=0.000..0.000 rows=1 loops=50)
+        Index Cond: (batch_id = s.batch_id)
+        Buffers: shared hit=100
+Planning:
+  Buffers: shared hit=16
+Planning Time: 0.235 ms
+Execution Time: 0.211 ms

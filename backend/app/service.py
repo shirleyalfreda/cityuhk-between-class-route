@@ -187,7 +187,11 @@ class RouteService:
             venues = [v for v in venues if v.building_code.upper() == wanted]
         if query:
             needle = query.strip().upper()
-            venue_from_ref = self.resolve(query).venue
+            resolved_venue = self.resolve(query).venue
+            venue_from_ref = (
+                self.dataset.venues.get(resolved_venue.venue_id)
+                if resolved_venue is not None else None
+            )
 
             def matches(venue: Venue) -> bool:
                 haystacks = (
@@ -199,7 +203,15 @@ class RouteService:
                 )
                 return any(needle in haystack for haystack in haystacks)
 
-            venues = [v for v in venues if matches(v)]
+            matching_venues = [v for v in venues if matches(v)]
+            # A valid building-room reference (for example LI-1503) may not be
+            # a literal substring of the display name (LI 1503). Keep the
+            # resolved venue in search results without bypassing the building
+            # filter applied above.
+            if venue_from_ref is not None and venue_from_ref in venues:
+                if venue_from_ref not in matching_venues:
+                    matching_venues.append(venue_from_ref)
+            venues = matching_venues
             if venue_from_ref is not None and venue_from_ref in venues:
                 venues.remove(venue_from_ref)
                 venues.sort(key=lambda v: v.venue_id)

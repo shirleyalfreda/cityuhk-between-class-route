@@ -1,0 +1,92 @@
+Dataset: synthetic
+Index phase: indexed
+Returned rows during warm-up: 1
+First up to 3 rows (JSON):
+[
+  {
+    "schedule_id": "SYN-SCHED-00000001",
+    "meeting_id": "SYN-M0000001",
+    "course_code": "SY0001",
+    "building_code": "SYNB01",
+    "room_code": "SYN-R0000001",
+    "end_time": "10:50:00",
+    "next_meeting_id": "SYN-M0000002",
+    "next_course_code": "SY0002",
+    "next_building_code": "SYNB02",
+    "next_room_code": "SYN-R0000002",
+    "next_start_time": "11:00:00",
+    "gap_seconds": 600,
+    "gap_status": "positive_gap"
+  }
+]
+
+SQL actually executed:
+-- C007 is a hypothetical two-course schedule, not an actual student's timetable.
+-- Change the two values in params to query another schedule and calendar date.
+WITH params AS (
+    SELECT 'SYN-SCHED-00000001'::text AS schedule_id, DATE '2026-10-21' AS occurrence_date
+),
+active_items AS (
+    SELECT e.*
+    FROM cityu.schedule_entries AS e
+    JOIN params AS p ON p.schedule_id = e.schedule_id
+    WHERE p.occurrence_date BETWEEN e.start_date AND e.end_date
+      AND e.weekday = extract(isodow FROM p.occurrence_date)::integer
+),
+adjacent AS (
+    SELECT *,
+           lead(meeting_id) OVER w AS next_meeting_id,
+           lead(course_code) OVER w AS next_course_code,
+           lead(start_time) OVER w AS next_start_time,
+           lead(building_code) OVER w AS next_building_code,
+           lead(room_code) OVER w AS next_room_code
+    FROM active_items
+    WINDOW w AS (PARTITION BY schedule_id ORDER BY start_time, end_time, item_no)
+)
+SELECT schedule_id, meeting_id, course_code, building_code, room_code, end_time,
+       next_meeting_id, next_course_code, next_building_code, next_room_code, next_start_time,
+       extract(epoch FROM (next_start_time - end_time))::integer AS gap_seconds,
+       CASE
+           WHEN next_start_time < end_time THEN 'overlap'
+           WHEN next_start_time = end_time THEN 'zero_gap'
+           ELSE 'positive_gap'
+       END AS gap_status
+FROM adjacent
+WHERE next_start_time IS NOT NULL
+ORDER BY start_time, end_time, item_no;
+
+EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT):
+Subquery Scan on adjacent  (cost=37.76..37.82 rows=1 width=295) (actual time=0.043..0.046 rows=1 loops=1)
+  Filter: (adjacent.next_start_time IS NOT NULL)
+  Rows Removed by Filter: 1
+  Buffers: shared hit=29
+  ->  WindowAgg  (cost=37.76..37.80 rows=1 width=429) (actual time=0.042..0.043 rows=2 loops=1)
+        Buffers: shared hit=29
+        ->  Sort  (cost=37.76..37.77 rows=1 width=159) (actual time=0.036..0.036 rows=2 loops=1)
+              Sort Key: (CASE WHEN (i.meeting_id IS NOT NULL) THEN m.start_time ELSE i.manual_start_time END), (CASE WHEN (i.meeting_id IS NOT NULL) THEN m.end_time ELSE i.manual_end_time END), i.item_no
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=29
+              ->  Nested Loop Left Join  (cost=1.67..37.75 rows=1 width=159) (actual time=0.024..0.032 rows=2 loops=1)
+                    Buffers: shared hit=29
+                    ->  Nested Loop  (cost=1.25..37.24 rows=1 width=165) (actual time=0.020..0.025 rows=2 loops=1)
+                          Buffers: shared hit=21
+                          ->  Nested Loop Left Join  (cost=0.83..28.80 rows=1 width=165) (actual time=0.013..0.016 rows=2 loops=1)
+                                Filter: (('2026-10-21'::date >= CASE WHEN (i.meeting_id IS NOT NULL) THEN m.start_date ELSE i.manual_start_date END) AND ('2026-10-21'::date <= CASE WHEN (i.meeting_id IS NOT NULL) THEN m.end_date ELSE i.manual_end_date END) AND (CASE WHEN (i.meeting_id IS NOT NULL) THEN m.weekday ELSE i.manual_weekday END = 3))
+                                Buffers: shared hit=13
+                                ->  Index Scan using schedule_items_pkey on schedule_items i  (cost=0.42..11.89 rows=2 width=126) (actual time=0.007..0.008 rows=2 loops=1)
+                                      Index Cond: (schedule_id = 'SYN-SCHED-00000001'::text)
+                                      Buffers: shared hit=5
+                                ->  Index Scan using meetings_pkey on meetings m  (cost=0.42..8.44 rows=1 width=72) (actual time=0.002..0.002 rows=1 loops=2)
+                                      Index Cond: (meeting_id = i.meeting_id)
+                                      Buffers: shared hit=8
+                          ->  Index Only Scan using demo_schedules_pkey on demo_schedules s  (cost=0.41..8.43 rows=1 width=19) (actual time=0.004..0.004 rows=1 loops=2)
+                                Index Cond: (schedule_id = 'SYN-SCHED-00000001'::text)
+                                Heap Fetches: 2
+                                Buffers: shared hit=8
+                    ->  Index Scan using sections_pkey on sections sec  (cost=0.42..0.51 rows=1 width=20) (actual time=0.002..0.002 rows=1 loops=2)
+                          Index Cond: (section_id = m.section_id)
+                          Buffers: shared hit=8
+Planning:
+  Buffers: shared hit=32
+Planning Time: 0.505 ms
+Execution Time: 0.108 ms

@@ -2,10 +2,12 @@
 
 日期基准：11.25。接口契约以 `docs/api.md` 与 `http://127.0.0.1:8000/docs` 为准；接口冻结后只增字段不改字段。
 
+11.27 更新：M3 文件已展开到仓库目录，M4 的场地引用搜索已修复。旧版快照偏差已核对，当前状态与时间区间一致；参见 `docs/api.md` 第 6 节。下文保留原分工与时间目标。
+
 ## 0. 现在就能用的东西
 - `uvicorn backend.app.main:app --reload --port 8000` 启动后：`/api/health`、`/api/venues`、`/api/venues/{ref}`、`/api/route`、`/api/routes/batch`。
 - `data/demo_cases.json` 30 个案例可直接作为前端演示与测试的输入（`from_venue_id`、`to_venue_id`、`gap_minutes`）。
-- 已知问题：5 个案例与快照数值有偏差（见 `docs/api.md` 第 6 节），需要 M2/M6 核对，不影响接口使用。
+- 当前 30 个案例可用于前端状态与时间区间演示；C016 允许等代价替代路径。
 
 ## 1. M5（前端）—— 11.27 首个可用页面，11.30 功能冻结
 **目标**：让用户输入/选择两门课的教室与课间分钟数，看到三种返回状态与时间区间。
@@ -25,13 +27,13 @@
 验收：能复现 C024（30–180 秒、gap 10 → 充足）、C028（同一教室）、任一 `insufficient_data` 案例与 `step_free_confirmed` 的替代提示；`npm run build` 无错误；页面不含任何“保证准时/确认无障碍”的表述。
 
 ## 2. M6（测试）—— 11.27 前跑通现有测试，11.30 完成正确性与性能测试
-1. 立即：在仓库根执行 `pytest -q`。M4 无法在本机环境执行命令，预期可能的失败点：路径别名/依赖缺失（按 `backend/requirements.txt` 安装）、快照偏差集合（见 `tests/test_snapshot.py` 的 `KNOWN_SNAPSHOT_DEVIATIONS`）。把失败日志贴回 issue 给 M4。
+1. 在仓库根执行 `pytest -q`。路线与快照测试已在 11.27 运行通过；后续若出现新的失败，把日志贴回 issue 给 M4。PostgreSQL 联调可设置 `CITYU_TEST_DATABASE_DSN`，参见 `docs/m3/README.md`。
 2. 边界用例（合成数据，放在 `tests/test_routing.py` 旁边或 `scripts/` 生成）：
    - `gap_minutes=0`、`gap` 恰等于上限+余量（边界取等）、区间跨过阈值 → 三态各一；
    - 起终点互换（有向图结果应不同）、场地无节点、未知场地、`ambiguous_room_code`；
    - `step_free_confirmed` 永远 `insufficient_data`（除非 M2 补充 official 边），`step_free_candidate` 中 unknown 边被保留且标记 unconfirmed。
 3. 契约测试：用 `/openapi.json` 校验 `RouteOut` 字段集合与 `docs/api.md` 一致，防止后续改动悄悄破坏 M5。
-4. 快照：确认 `docs/api.md` 第 6 节 5 个偏差案例的根因（M2 的 demo 生成脚本 vs 当前 CSV），决定重新生成快照或修正边表；完成后从偏差集合删除并恢复严格断言。
+4. 快照：当前 30 个案例的状态和时间区间已匹配；后续修改数据或算法时继续运行 `tests/test_snapshot.py`，保留等代价路径的合理弹性。
 5. 性能：单次 `/api/route` p50/p95（预期 <10 ms）、批量 200 对耗时、冷启动（CSV 装载）时间；记录到 `docs/` 供 M7 写入报告。
 6. 端到端（11.27 后）：M5 页面可用后，用 Playwright 或手工脚本走完“搜索→选课→切模式→看结果”。
 7. 12.3 前按课程要求录制测试演示视频。

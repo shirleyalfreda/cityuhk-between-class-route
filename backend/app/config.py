@@ -6,7 +6,7 @@ same code against the CSV handover files today and against M3's PostgreSQL later
     ROUTE_DATA_DIR          directory holding the M2 handover files (default: <repo>/data)
     ROUTE_DATA_SOURCE       "csv" (default) or "postgres"
     ROUTE_POSTGRES_DSN      libpq DSN, only used when ROUTE_DATA_SOURCE=postgres
-    ROUTE_POSTGRES_SCHEMA   schema holding venues / venue_aliases / route_nodes / route_edges
+    ROUTE_POSTGRES_SCHEMA   M3 schema holding venues / venue_aliases / route_nodes / route_edges (default: cityu)
     CORS_ALLOW_ORIGINS      comma separated origins for the M5 React dev server (default "*")
 """
 
@@ -29,7 +29,7 @@ class Settings:
     data_dir: Path = DEFAULT_DATA_DIR
     data_source: str = "csv"
     postgres_dsn: Optional[str] = None
-    postgres_schema: str = "public"
+    postgres_schema: str = "cityu"
     cors_allow_origins: str = "*"
 
     @classmethod
@@ -45,7 +45,7 @@ class Settings:
             data_dir=data_dir,
             data_source=data_source,
             postgres_dsn=env.get("ROUTE_POSTGRES_DSN") or None,
-            postgres_schema=(env.get("ROUTE_POSTGRES_SCHEMA") or "public").strip() or "public",
+            postgres_schema=(env.get("ROUTE_POSTGRES_SCHEMA") or "cityu").strip() or "cityu",
             cors_allow_origins=env.get("CORS_ALLOW_ORIGINS") or "*",
         )
 

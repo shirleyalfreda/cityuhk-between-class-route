@@ -1,0 +1,146 @@
+Dataset: synthetic
+Index phase: indexed
+Returned rows during warm-up: 50
+First up to 3 rows (JSON):
+[
+  {
+    "schedule_id": "SYN-SCHED-00000001",
+    "meeting_id": "SYN-M0000001",
+    "course_code": "SY0001",
+    "building_code": "SYNB01",
+    "room_code": "SYN-R0000001",
+    "end_time": "10:50:00",
+    "next_meeting_id": "SYN-M0000002",
+    "next_course_code": "SY0002",
+    "next_building_code": "SYNB02",
+    "next_room_code": "SYN-R0000002",
+    "next_start_time": "11:00:00",
+    "gap_seconds": 600,
+    "gap_status": "positive_gap"
+  },
+  {
+    "schedule_id": "SYN-SCHED-00000007",
+    "meeting_id": "SYN-M0000013",
+    "course_code": "SY0013",
+    "building_code": "SYNB13",
+    "room_code": "SYN-R0000013",
+    "end_time": "10:50:00",
+    "next_meeting_id": "SYN-M0000014",
+    "next_course_code": "SY0014",
+    "next_building_code": "SYNB14",
+    "next_room_code": "SYN-R0000014",
+    "next_start_time": "11:00:00",
+    "gap_seconds": 600,
+    "gap_status": "positive_gap"
+  },
+  {
+    "schedule_id": "SYN-SCHED-00000013",
+    "meeting_id": "SYN-M0000025",
+    "course_code": "SY0025",
+    "building_code": "SYNB05",
+    "room_code": "SYN-R0000025",
+    "end_time": "10:50:00",
+    "next_meeting_id": "SYN-M0000026",
+    "next_course_code": "SY0026",
+    "next_building_code": "SYNB06",
+    "next_room_code": "SYN-R0000026",
+    "next_start_time": "11:00:00",
+    "gap_seconds": 600,
+    "gap_status": "positive_gap"
+  }
+]
+
+SQL actually executed:
+-- Selected classes are hypothetical combinations; gaps are not walking-time estimates.
+WITH params AS (
+    SELECT 'synthetic_benchmark'::text AS schedule_origin,
+           DATE '2026-10-21' AS occurrence_date,
+           900::integer AS maximum_gap_seconds
+),
+active_items AS (
+    SELECT e.*
+    FROM cityu.schedule_entries AS e
+    CROSS JOIN params AS p
+    WHERE e.origin = p.schedule_origin
+      AND p.occurrence_date BETWEEN e.start_date AND e.end_date
+      AND e.weekday = extract(isodow FROM p.occurrence_date)::integer
+),
+adjacent AS (
+    SELECT *,
+           lead(meeting_id) OVER w AS next_meeting_id,
+           lead(course_code) OVER w AS next_course_code,
+           lead(start_time) OVER w AS next_start_time,
+           lead(building_code) OVER w AS next_building_code,
+           lead(room_code) OVER w AS next_room_code
+    FROM active_items
+    WINDOW w AS (PARTITION BY schedule_id ORDER BY start_time, end_time, item_no)
+)
+SELECT a.schedule_id, a.meeting_id, a.course_code, a.building_code, a.room_code, a.end_time,
+       a.next_meeting_id, a.next_course_code, a.next_building_code, a.next_room_code,
+       a.next_start_time, extract(epoch FROM (a.next_start_time - a.end_time))::integer AS gap_seconds,
+       CASE WHEN a.next_start_time < a.end_time THEN 'overlap'
+            WHEN a.next_start_time = a.end_time THEN 'zero_gap'
+            ELSE 'positive_gap' END AS gap_status
+FROM adjacent AS a
+CROSS JOIN params AS p
+WHERE a.next_start_time IS NOT NULL
+  AND a.building_code <> a.next_building_code
+  AND extract(epoch FROM (a.next_start_time - a.end_time)) <= p.maximum_gap_seconds
+ORDER BY gap_seconds, a.schedule_id, a.item_no
+LIMIT 50;
+
+EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT):
+Limit  (cost=13239.03..13239.08 rows=18 width=287) (actual time=208.291..208.299 rows=50 loops=1)
+  Buffers: shared hit=136320, temp read=948 written=948
+  CTE params
+    ->  Result  (cost=0.00..0.01 rows=1 width=40) (actual time=0.000..0.001 rows=1 loops=1)
+  ->  Sort  (cost=13239.02..13239.07 rows=18 width=287) (actual time=208.289..208.295 rows=50 loops=1)
+        Sort Key: ((EXTRACT(epoch FROM (a.next_start_time - a.end_time)))::integer), a.schedule_id, a.item_no
+        Sort Method: top-N heapsort  Memory: 37kB
+        Buffers: shared hit=136320, temp read=948 written=948
+        ->  Nested Loop  (cost=13234.64..13238.65 rows=18 width=287) (actual time=185.076..206.079 rows=8334 loops=1)
+              Join Filter: (EXTRACT(epoch FROM (a.next_start_time - a.end_time)) <= (p.maximum_gap_seconds)::numeric)
+              Buffers: shared hit=136320, temp read=948 written=948
+              ->  CTE Scan on params p  (cost=0.00..0.02 rows=1 width=4) (actual time=0.002..0.003 rows=1 loops=1)
+              ->  Subquery Scan on a  (cost=13234.64..13237.30 rows=55 width=251) (actual time=185.069..202.289 rows=8334 loops=1)
+                    Filter: ((a.next_start_time IS NOT NULL) AND (a.building_code <> a.next_building_code))
+                    Rows Removed by Filter: 8334
+                    Buffers: shared hit=136320, temp read=948 written=948
+                    ->  WindowAgg  (cost=13234.64..13236.60 rows=56 width=429) (actual time=185.068..201.194 rows=16668 loops=1)
+                          Buffers: shared hit=136320, temp read=948 written=948
+                          ->  Sort  (cost=13234.64..13234.78 rows=56 width=159) (actual time=185.056..185.541 rows=16668 loops=1)
+                                Sort Key: s.schedule_id, (CASE WHEN (i.meeting_id IS NOT NULL) THEN m.start_time ELSE i.manual_start_time END), (CASE WHEN (i.meeting_id IS NOT NULL) THEN m.end_time ELSE i.manual_end_time END), i.item_no
+                                Sort Method: quicksort  Memory: 2546kB
+                                Buffers: shared hit=136320, temp read=948 written=948
+                                ->  Nested Loop Left Join  (cost=5463.86..13233.01 rows=56 width=159) (actual time=38.636..176.544 rows=16668 loops=1)
+                                      Buffers: shared hit=136320, temp read=948 written=948
+                                      ->  Nested Loop  (cost=5463.45..13204.34 rows=56 width=165) (actual time=38.625..148.218 rows=16668 loops=1)
+                                            Join Filter: (s.origin = p_1.schedule_origin)
+                                            Buffers: shared hit=69648, temp read=948 written=948
+                                            ->  Hash Join  (cost=5463.03..13177.04 rows=56 width=197) (actual time=38.598..120.029 rows=16668 loops=1)
+                                                  Hash Cond: (CASE WHEN (i.meeting_id IS NOT NULL) THEN m.weekday ELSE i.manual_weekday END = (EXTRACT(isodow FROM p_1.occurrence_date))::integer)
+                                                  Join Filter: ((p_1.occurrence_date >= CASE WHEN (i.meeting_id IS NOT NULL) THEN m.start_date ELSE i.manual_start_date END) AND (p_1.occurrence_date <= CASE WHEN (i.meeting_id IS NOT NULL) THEN m.end_date ELSE i.manual_end_date END))
+                                                  Buffers: shared hit=2976, temp read=948 written=948
+                                                  ->  Hash Left Join  (cost=5463.00..12544.51 rows=100000 width=185) (actual time=38.578..108.135 rows=100000 loops=1)
+                                                        Hash Cond: (i.meeting_id = m.meeting_id)
+                                                        Buffers: shared hit=2976, temp read=948 written=948
+                                                        ->  Seq Scan on schedule_items i  (cost=0.00..1935.00 rows=100000 width=126) (actual time=0.012..12.484 rows=100000 loops=1)
+                                                              Buffers: shared hit=935
+                                                        ->  Hash  (cost=3041.00..3041.00 rows=100000 width=72) (actual time=37.708..37.708 rows=100000 loops=1)
+                                                              Buckets: 131072  Batches: 2  Memory Usage: 6133kB
+                                                              Buffers: shared hit=2041, temp written=558
+                                                              ->  Seq Scan on meetings m  (cost=0.00..3041.00 rows=100000 width=72) (actual time=0.011..14.176 rows=100000 loops=1)
+                                                                    Buffers: shared hit=2041
+                                                  ->  Hash  (cost=0.02..0.02 rows=1 width=36) (actual time=0.005..0.005 rows=1 loops=1)
+                                                        Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                                        ->  CTE Scan on params p_1  (cost=0.00..0.02 rows=1 width=36) (actual time=0.000..0.001 rows=1 loops=1)
+                                            ->  Index Scan using demo_schedules_pkey on demo_schedules s  (cost=0.41..0.47 rows=1 width=39) (actual time=0.001..0.001 rows=1 loops=16668)
+                                                  Index Cond: (schedule_id = i.schedule_id)
+                                                  Buffers: shared hit=66672
+                                      ->  Index Scan using sections_pkey on sections sec  (cost=0.42..0.51 rows=1 width=20) (actual time=0.001..0.001 rows=1 loops=16668)
+                                            Index Cond: (section_id = m.section_id)
+                                            Buffers: shared hit=66672
+Planning:
+  Buffers: shared hit=48
+Planning Time: 0.824 ms
+Execution Time: 209.228 ms

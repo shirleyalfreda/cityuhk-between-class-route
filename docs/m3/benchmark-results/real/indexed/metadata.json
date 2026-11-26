@@ -1,0 +1,38 @@
+{
+  "captured_at_utc": "2026-11-24T16:38:44.841129+00:00",
+  "dataset": "real",
+  "phase": "indexed",
+  "postgresql_version": "PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit",
+  "database": "cityu_m3_real",
+  "database_size_bytes": 10598067,
+  "table_rows": {
+    "sources": 25,
+    "buildings": 5,
+    "floors": 26,
+    "venues": 133,
+    "route_nodes": 89,
+    "route_edges": 171,
+    "courses": 25,
+    "sections": 40,
+    "meetings": 47,
+    "demo_schedules": 30,
+    "schedule_items": 60,
+    "test_scenarios": 30
+  },
+  "settings": {
+    "shared_buffers": "128MB",
+    "effective_cache_size": "4GB",
+    "work_mem": "4MB",
+    "maintenance_work_mem": "64MB",
+    "max_parallel_workers_per_gather": "2",
+    "random_page_cost": "4",
+    "seq_page_cost": "1",
+    "jit": "on",
+    "track_io_timing": "off"
+  },
+  "operating_system": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "method": "ANALYZE tables; execute each SELECT once as warm-up; capture one EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT); no forced planner settings.",
+  "limitations": "Single warm-cache observation, not a statistical latency benchmark. Synthetic data is not a real timetable or campus route."
+}

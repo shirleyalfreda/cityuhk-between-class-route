@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3480" height="2050" viewBox="0 0 3480 2050">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="70" y="88" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="50" font-weight="bold" fill="#172439">ER 图 1：课程、来源与演示课表</text>
+<text x="72" y="137" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="25" font-weight="normal" fill="#42556a">学期未知时 term_id 为 NULL；赶课案例是假设组合，不是真实个人课表。</text>
+<text x="72" y="178" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="25" font-weight="normal" fill="#42556a">箭头指向被引用表；实线=必填外键，虚线=可空外键。PK=主键，FK=外键。</text>
+<polyline points="820,290 580,290" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="580.0,290.0 594.2,282.6 594.2,297.4" fill="#53677f"/>
+<polyline points="1630,275 1510,275 1510,500 320,500 320,420" fill="none" stroke="#53677f" stroke-width="4" stroke-dasharray="12 10" />
+<polygon points="320.0,420.0 327.4,434.2 312.6,434.2" fill="#53677f"/>
+<polyline points="820,735 580,735" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="580.0,735.0 594.2,727.6 594.2,742.4" fill="#53677f"/>
+<polyline points="1095,615 1095,430" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="1095.0,430.0 1102.4,444.2 1087.6,444.2" fill="#53677f"/>
+<polyline points="1370,700 1510,700 1510,335 1630,335" fill="none" stroke="#53677f" stroke-width="4" stroke-dasharray="12 10" />
+<polygon points="1630.0,335.0 1615.8,342.4 1615.8,327.6" fill="#53677f"/>
+<polyline points="820,1140 580,1140" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="580.0,1140.0 594.2,1132.6 594.2,1147.4" fill="#53677f"/>
+<polyline points="1095,1070 1095,905" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="1095.0,905.0 1102.4,919.2 1087.6,919.2" fill="#53677f"/>
+<polyline points="1630,740 1370,740" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="1370.0,740.0 1384.2,732.6 1384.2,747.4" fill="#53677f"/>
+<polyline points="1930,905 1930,1080" fill="none" stroke="#53677f" stroke-width="4" stroke-dasharray="12 10" />
+<polygon points="1930.0,1080.0 1922.6,1065.8 1937.4,1065.8" fill="#53677f"/>
+<polyline points="820,1570 580,1570" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="580.0,1570.0 594.2,1562.6 594.2,1577.4" fill="#53677f"/>
+<polyline points="1370,1530 1480,1530 1480,860 1630,860" fill="none" stroke="#53677f" stroke-width="4" stroke-dasharray="12 10" />
+<polygon points="1630.0,860.0 1615.8,867.4 1615.8,852.6" fill="#53677f"/>
+<polyline points="1370,1650 1510,1650 1510,1200 1630,1200" fill="none" stroke="#53677f" stroke-width="4" stroke-dasharray="12 10" />
+<polygon points="1630.0,1200.0 1615.8,1207.4 1615.8,1192.6" fill="#53677f"/>
+<polyline points="1630,1595 1510,1595 1510,1820 320,1820 320,1715" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="320.0,1715.0 327.4,1729.2 312.6,1729.2" fill="#53677f"/>
+<polyline points="1800,1460 1800,905" fill="none" stroke="#53677f" stroke-width="4" stroke-dasharray="12 10" />
+<polygon points="1800.0,905.0 1807.4,919.2 1792.6,919.2" fill="#53677f"/>
+<polyline points="2230,1585 2520,1585" fill="none" stroke="#53677f" stroke-width="4" stroke-dasharray="12 10" />
+<polygon points="2520.0,1585.0 2505.8,1592.4 2505.8,1577.6" fill="#53677f"/>
+<rect x="60" y="220" width="520" height="200" rx="13" fill="#fff2dc" stroke="#a35413" stroke-width="3"/>
+<rect x="62" y="222" width="516" height="46" fill="#a35413"/>
+<text x="76" y="252" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">sources</text>
+<text x="78" y="300" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK source_id</text>
+<text x="78" y="336" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">title, URL, accessed_on</text>
+<text x="78" y="372" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">status, reliability_notes</text>
+<rect x="60" y="655" width="520" height="190" rx="13" fill="#eaf3ff" stroke="#245c9e" stroke-width="3"/>
+<rect x="62" y="657" width="516" height="46" fill="#245c9e"/>
+<text x="76" y="687" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">courses</text>
+<text x="78" y="735" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK course_code</text>
+<text x="78" y="771" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">course_name, offering_unit</text>
+<rect x="60" y="1080" width="520" height="150" rx="13" fill="#eaf3ff" stroke="#245c9e" stroke-width="3"/>
+<rect x="62" y="1082" width="516" height="46" fill="#245c9e"/>
+<text x="76" y="1112" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">programs</text>
+<text x="78" y="1160" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK program_code</text>
+<rect x="60" y="1510" width="520" height="205" rx="13" fill="#f0ebff" stroke="#6845a3" stroke-width="3"/>
+<rect x="62" y="1512" width="516" height="46" fill="#6845a3"/>
+<text x="76" y="1542" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">demo_schedules</text>
+<text x="78" y="1590" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK schedule_id</text>
+<text x="78" y="1626" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">origin, schedule_label</text>
+<text x="78" y="1662" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? source_id → sources</text>
+<rect x="820" y="220" width="550" height="210" rx="13" fill="#fff2dc" stroke="#a35413" stroke-width="3"/>
+<rect x="822" y="222" width="546" height="46" fill="#a35413"/>
+<text x="836" y="252" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">data_batches</text>
+<text x="838" y="300" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK batch_id</text>
+<text x="838" y="336" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK source_id → sources</text>
+<text x="838" y="372" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">kind, input_sha256, notes</text>
+<rect x="820" y="615" width="550" height="290" rx="13" fill="#eaf3ff" stroke="#245c9e" stroke-width="3"/>
+<rect x="822" y="617" width="546" height="46" fill="#245c9e"/>
+<text x="836" y="647" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">sections</text>
+<text x="838" y="695" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK section_id</text>
+<text x="838" y="731" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK batch_id → data_batches</text>
+<text x="838" y="767" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK course_code → courses</text>
+<text x="838" y="803" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? term_id → academic_terms</text>
+<text x="838" y="839" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">crn, section_code, source_locator</text>
+<rect x="820" y="1070" width="550" height="195" rx="13" fill="#fff9e9" stroke="#8d6a11" stroke-width="3"/>
+<rect x="822" y="1072" width="546" height="46" fill="#8d6a11"/>
+<text x="836" y="1102" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">section_programs</text>
+<text x="838" y="1150" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK, FK section_id → sections</text>
+<text x="838" y="1186" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK, FK program_code → programs</text>
+<rect x="820" y="1460" width="550" height="280" rx="13" fill="#f0ebff" stroke="#6845a3" stroke-width="3"/>
+<rect x="822" y="1462" width="546" height="46" fill="#6845a3"/>
+<text x="836" y="1492" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">schedule_items</text>
+<text x="838" y="1540" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK schedule_id + item_no</text>
+<text x="838" y="1576" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK schedule_id → demo_schedules</text>
+<text x="838" y="1612" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? meeting_id → meetings</text>
+<text x="838" y="1648" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">manual_* (when meeting_id is NULL)</text>
+<text x="838" y="1684" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? manual_venue_id → venues</text>
+<rect x="1630" y="220" width="580" height="200" rx="13" fill="#fff2dc" stroke="#a35413" stroke-width="3"/>
+<rect x="1632" y="222" width="576" height="46" fill="#a35413"/>
+<text x="1646" y="252" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">academic_terms</text>
+<text x="1648" y="300" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK term_id</text>
+<text x="1648" y="336" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">term_label, start_date, end_date</text>
+<text x="1648" y="372" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? source_id → sources</text>
+<rect x="1630" y="605" width="600" height="300" rx="13" fill="#eaf3ff" stroke="#245c9e" stroke-width="3"/>
+<rect x="1632" y="607" width="596" height="46" fill="#245c9e"/>
+<text x="1646" y="637" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">meetings</text>
+<text x="1648" y="685" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK meeting_id</text>
+<text x="1648" y="721" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK section_id → sections</text>
+<text x="1648" y="757" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? venue_id → venues</text>
+<text x="1648" y="793" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">weekday, date range, time range</text>
+<text x="1648" y="829" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">raw building / room / floor</text>
+<text x="1648" y="865" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">source_locator</text>
+<rect x="1630" y="1080" width="600" height="165" rx="13" fill="#e8f7ed" stroke="#267744" stroke-width="3"/>
+<rect x="1632" y="1082" width="596" height="46" fill="#267744"/>
+<text x="1646" y="1112" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">venues</text>
+<text x="1648" y="1160" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK venue_id</text>
+<text x="1648" y="1196" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">building + room + floor (see route ER)</text>
+<rect x="1630" y="1460" width="600" height="280" rx="13" fill="#f0ebff" stroke="#6845a3" stroke-width="3"/>
+<rect x="1632" y="1462" width="596" height="46" fill="#6845a3"/>
+<text x="1646" y="1492" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">test_scenarios</text>
+<text x="1648" y="1540" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK scenario_id</text>
+<text x="1648" y="1576" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK UNIQUE schedule_id → demo_schedules</text>
+<text x="1648" y="1612" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? from / to_meeting_id → meetings</text>
+<text x="1648" y="1648" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? source_id → sources</text>
+<text x="1648" y="1684" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? model_id → time_models</text>
+<text x="1648" y="1720" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">expected_result (snapshot)</text>
+<rect x="2520" y="1510" width="570" height="160" rx="13" fill="#e8f8f8" stroke="#19747c" stroke-width="3"/>
+<rect x="2522" y="1512" width="566" height="46" fill="#19747c"/>
+<text x="2536" y="1542" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">time_models</text>
+<text x="2538" y="1590" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK model_id</text>
+<text x="2538" y="1626" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">configuration (JSON)</text>
+</svg>

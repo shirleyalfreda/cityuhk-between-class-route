@@ -1,0 +1,96 @@
+Dataset: real
+Index phase: indexed
+Returned rows during warm-up: 1
+First up to 3 rows (JSON):
+[
+  {
+    "schedule_id": "CASE-C007",
+    "meeting_id": "M028",
+    "course_code": "MS5225",
+    "building_code": "YEUNG",
+    "room_code": "G7510",
+    "end_time": "11:50:00",
+    "next_meeting_id": "M012",
+    "next_course_code": "MS5215",
+    "next_building_code": "LI",
+    "next_room_code": "4412",
+    "next_start_time": "12:00:00",
+    "gap_seconds": 600,
+    "gap_status": "positive_gap"
+  }
+]
+
+SQL actually executed:
+-- C007 is a hypothetical two-course schedule, not an actual student's timetable.
+-- Change the two values in params to query another schedule and calendar date.
+WITH params AS (
+    SELECT 'CASE-C007'::text AS schedule_id, DATE '2026-10-21' AS occurrence_date
+),
+active_items AS (
+    SELECT e.*
+    FROM cityu.schedule_entries AS e
+    JOIN params AS p ON p.schedule_id = e.schedule_id
+    WHERE p.occurrence_date BETWEEN e.start_date AND e.end_date
+      AND e.weekday = extract(isodow FROM p.occurrence_date)::integer
+),
+adjacent AS (
+    SELECT *,
+           lead(meeting_id) OVER w AS next_meeting_id,
+           lead(course_code) OVER w AS next_course_code,
+           lead(start_time) OVER w AS next_start_time,
+           lead(building_code) OVER w AS next_building_code,
+           lead(room_code) OVER w AS next_room_code
+    FROM active_items
+    WINDOW w AS (PARTITION BY schedule_id ORDER BY start_time, end_time, item_no)
+)
+SELECT schedule_id, meeting_id, course_code, building_code, room_code, end_time,
+       next_meeting_id, next_course_code, next_building_code, next_room_code, next_start_time,
+       extract(epoch FROM (next_start_time - end_time))::integer AS gap_seconds,
+       CASE
+           WHEN next_start_time < end_time THEN 'overlap'
+           WHEN next_start_time = end_time THEN 'zero_gap'
+           ELSE 'positive_gap'
+       END AS gap_status
+FROM adjacent
+WHERE next_start_time IS NOT NULL
+ORDER BY start_time, end_time, item_no;
+
+EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT):
+Subquery Scan on adjacent  (cost=6.43..6.48 rows=1 width=278) (actual time=0.062..0.064 rows=1 loops=1)
+  Filter: (adjacent.next_start_time IS NOT NULL)
+  Rows Removed by Filter: 1
+  Buffers: shared hit=9
+  ->  WindowAgg  (cost=6.43..6.46 rows=1 width=412) (actual time=0.060..0.062 rows=2 loops=1)
+        Buffers: shared hit=9
+        ->  Sort  (cost=6.43..6.43 rows=1 width=130) (actual time=0.055..0.056 rows=2 loops=1)
+              Sort Key: (CASE WHEN (i.meeting_id IS NOT NULL) THEN m.start_time ELSE i.manual_start_time END), (CASE WHEN (i.meeting_id IS NOT NULL) THEN m.end_time ELSE i.manual_end_time END), i.item_no
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=9
+              ->  Nested Loop Left Join  (cost=1.92..6.42 rows=1 width=130) (actual time=0.036..0.051 rows=2 loops=1)
+                    Buffers: shared hit=9
+                    ->  Nested Loop  (cost=1.77..5.90 rows=1 width=140) (actual time=0.029..0.042 rows=2 loops=1)
+                          Buffers: shared hit=5
+                          ->  Hash Right Join  (cost=1.77..4.52 rows=1 width=140) (actual time=0.024..0.032 rows=2 loops=1)
+                                Hash Cond: (m.meeting_id = i.meeting_id)
+                                Filter: (('2026-10-21'::date >= CASE WHEN (i.meeting_id IS NOT NULL) THEN m.start_date ELSE i.manual_start_date END) AND ('2026-10-21'::date <= CASE WHEN (i.meeting_id IS NOT NULL) THEN m.end_date ELSE i.manual_end_date END) AND (CASE WHEN (i.meeting_id IS NOT NULL) THEN m.weekday ELSE i.manual_weekday END = 3))
+                                Buffers: shared hit=3
+                                ->  Seq Scan on meetings m  (cost=0.00..2.47 rows=47 width=56) (actual time=0.003..0.005 rows=47 loops=1)
+                                      Buffers: shared hit=2
+                                ->  Hash  (cost=1.75..1.75 rows=2 width=109) (actual time=0.015..0.015 rows=2 loops=1)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=1
+                                      ->  Seq Scan on schedule_items i  (cost=0.00..1.75 rows=2 width=109) (actual time=0.009..0.012 rows=2 loops=1)
+                                            Filter: (schedule_id = 'CASE-C007'::text)
+                                            Rows Removed by Filter: 58
+                                            Buffers: shared hit=1
+                          ->  Seq Scan on demo_schedules s  (cost=0.00..1.38 rows=1 width=10) (actual time=0.002..0.003 rows=1 loops=2)
+                                Filter: (schedule_id = 'CASE-C007'::text)
+                                Rows Removed by Filter: 29
+                                Buffers: shared hit=2
+                    ->  Index Scan using sections_pkey on sections sec  (cost=0.14..0.50 rows=1 width=24) (actual time=0.004..0.004 rows=1 loops=2)
+                          Index Cond: (section_id = m.section_id)
+                          Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=16
+Planning Time: 0.532 ms
+Execution Time: 0.107 ms
