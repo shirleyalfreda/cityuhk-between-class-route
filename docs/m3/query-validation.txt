@@ -1,0 +1,5 @@
+=== PostgreSQL query and snapshot checks ===
+PASS: C007 and insufficient-data snapshots, ICP, edge evidence, zero/overlap and dates
+Synthetic test schedules are rolled back.
+
+Exit code: 0

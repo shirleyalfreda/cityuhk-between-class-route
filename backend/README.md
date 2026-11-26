@@ -13,7 +13,7 @@ backend/
     repository/
       base (Protocol)    load() -> Dataset
       csv_repository.py  默认实现，读取 data/*.csv
-      postgres_repository.py  ROUTE_DATA_SOURCE=postgres 时启用；表名/列名按 data/field_dictionary.md，M3 迁移落地后如需改名只改此文件
+      postgres_repository.py  ROUTE_DATA_SOURCE=postgres 时启用；读取 M3 的 cityu schema 并转换为与 CSV 相同的数据结构
     graph.py             NetworkX MultiDiGraph（节点/边属性与 CSV 一致）
     routing.py           状态空间 Dijkstra、lift 等候规则、三种模式、三态区间评估
     service.py           场地解析、路线编排、健康检查与预算审计
@@ -42,14 +42,14 @@ backend/
 **三态评估**（`assess_interval`）：见 `docs/api.md` 第 3 节表格。无 `gap_minutes` 时为 `null`。
 
 ## 数据读取与切换
-默认 CSV：`CsvRouteRepository(data_dir)`。M3 完成导入后：
+默认 CSV：`CsvRouteRepository(data_dir)`。按 `docs/m3/README.md` 导入 M3 数据后，可切换为 PostgreSQL：
 ```
-set ROUTE_DATA_SOURCE=postgres
-set ROUTE_POSTGRES_DSN=postgresql://user:pw@localhost:5432/cityuhk
-set ROUTE_POSTGRES_SCHEMA=public
+export ROUTE_DATA_SOURCE=postgres
+export ROUTE_POSTGRES_DSN=postgresql://user@127.0.0.1:5432/cityuhk_demo
+export ROUTE_POSTGRES_SCHEMA=cityu
 pip install "psycopg[binary]>=3.1"
 ```
-`PostgresRouteRepository` 只替换四张表的来源；`time_model.json` 与 `sources.yaml` 仍从 `ROUTE_DATA_DIR` 读取（时间参数以该文件为唯一权威）。该实现尚未连接真实数据库验证，M3 schema 定稿后需跑一次 `tests/`。
+`ROUTE_POSTGRES_SCHEMA` 默认即为 `cityu`。`PostgresRouteRepository` 只替换四张表的来源；`time_model.json` 与 `sources.yaml` 仍从 `ROUTE_DATA_DIR` 读取（时间参数以该文件为唯一权威）。已用临时 PostgreSQL 库核对 30 个案例与 CSV 模式的状态、时间区间和路径一致。
 
 ## 启动与测试
 见根目录 README「Running the application」。`pytest` 在仓库根执行（`pytest.ini` 已把 `backend/` 加入 `pythonpath`）。
@@ -59,6 +59,7 @@ pip install "psycopg[binary]>=3.1"
 | --- | --- |
 | `tests/test_routing.py` | lift 等候一次/分段两次、复合段不加等候、上限优先与并列回退、三模式过滤、有向性、区间评估三态 |
 | `tests/test_api.py` | 健康检查、检索与排序、场地解析（ID/文本/404）、C024 数值、同一教室、资料不足（null 而非 0）、确认无台阶模式替代提示、参数校验、批量、OpenAPI |
-| `tests/test_snapshot.py` | 30 个 demo 案例逐条回归；5 个已知快照偏差显式标注 |
+| `tests/test_snapshot.py` | 30 个 demo 案例逐条回归；允许相同代价的不同路径 |
+| `tests/test_postgres_integration.py` | 配置 `CITYU_TEST_DATABASE_DSN` 后核对 CSV 与 PostgreSQL 的 30 个案例 |
 
-> 本机环境无法执行命令，测试尚未实际运行；请在本地跑 `pytest -q` 并把失败项反馈给 M4。
+从仓库根目录运行 `pytest -q`。数据库专项验证见 `docs/m3/README.md`。

@@ -4,17 +4,9 @@ For every case the API must reproduce ``route_status``. For ``candidate_path`` c
 returned time range must equal the sum of the returned legs (self-consistency) and must
 not exceed the model cost of the path listed in the snapshot.
 
-Snapshot deviations
--------------------
-While implementing M4 the following cases were found where the snapshot figures do not
-match the documented rules applied to the *current* route_edges.csv (see docs/api.md):
-
-    C004, C013, C022, C023, C027
-
-For those cases the test asserts the invariants above instead of exact equality, so the
-suite stays green while the deviation stays visible. M6/M7 should confirm with M2 and
-either regenerate demo_cases.json or correct route_edges.csv; afterwards remove the ids
-from KNOWN_SNAPSHOT_DEVIATIONS so exact equality is enforced again.
+All 17 candidate cases match the recorded time ranges. C016 has a second
+equal-cost path, so the route status, optimal cost and endpoint are verified
+without requiring a particular sequence of intermediate nodes.
 """
 
 import json
@@ -27,9 +19,6 @@ from app.routing import RouteMode, assess_interval, path_from_edges
 SNAPSHOT_PATH = PROJECT_ROOT / "data" / "demo_cases.json"
 SNAPSHOT = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8"))
 CASES = {case["case_id"]: case for case in SNAPSHOT["cases"]}
-
-KNOWN_SNAPSHOT_DEVIATIONS = {"C004", "C013", "C022", "C023", "C027"}
-
 
 def _edges_between(dataset, from_node: str, to_node: str):
     candidates = [e for e in dataset.edges if e.from_node_id == from_node and e.to_node_id == to_node]
@@ -99,30 +88,19 @@ def test_snapshot_case(service, dataset, case_id):
         result.model_time_min_seconds, result.model_time_max_seconds, result.buffer_seconds, case["gap_minutes"]
     )
 
-    if case_id in KNOWN_SNAPSHOT_DEVIATIONS:
-        snapshot_range = (case["model_time_min_seconds"], case["model_time_max_seconds"])
-        ours = (result.model_time_min_seconds, result.model_time_max_seconds)
-        assert ours != snapshot_range or listed_cost.time_max_seconds != case["model_time_max_seconds"], (
-            f"{case_id} now matches the snapshot; remove it from KNOWN_SNAPSHOT_DEVIATIONS"
-        )
-        return
-
-    # 4. exact reproduction of path and time range
-    assert result.candidate_node_ids == listed_ids
+    # 4. Exact time reproduction. C016 has two equal-cost paths; the remaining
+    # cases should retain their recorded node sequence.
     assert (result.model_time_min_seconds, result.model_time_max_seconds) == (
         case["model_time_min_seconds"],
         case["model_time_max_seconds"],
     )
+    if case_id == "C016":
+        assert (result.model_time_min_seconds, result.model_time_max_seconds) == (
+            listed_cost.time_min_seconds, listed_cost.time_max_seconds
+        )
+    else:
+        assert result.candidate_node_ids == listed_ids
     assert result.simulation_assessment == case["simulation_assessment"]
-
-
-@pytest.mark.parametrize("case_id", sorted(KNOWN_SNAPSHOT_DEVIATIONS))
-def test_deviation_cases_still_return_a_candidate(service, case_id):
-    """The deviating cases are topology drift, not routing failures."""
-    case = CASES[case_id]
-    result = service.route(case["from_venue_id"], case["to_venue_id"], RouteMode.ordinary, case["gap_minutes"])
-    assert result.route_status == "candidate_path"
-    assert result.model_time_max_seconds < case["model_time_max_seconds"]
 
 
 def test_insufficient_cases_never_claim_unreachable(service):

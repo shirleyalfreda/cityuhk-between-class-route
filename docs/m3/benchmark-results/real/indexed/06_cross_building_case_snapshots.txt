@@ -1,0 +1,128 @@
+Dataset: real
+Index phase: indexed
+Returned rows during warm-up: 9
+First up to 3 rows (JSON):
+[
+  {
+    "scenario_id": "C007",
+    "from_meeting_id": "M028",
+    "from_building": "YEUNG",
+    "from_room": "G7510",
+    "to_meeting_id": "M012",
+    "to_building": "LI",
+    "to_room": "4412",
+    "gap_seconds": 600,
+    "model_id": "MODEL-001",
+    "snapshot_route_status": "candidate_path",
+    "snapshot_min_seconds": 515,
+    "snapshot_max_seconds": 2750,
+    "buffer_seconds": 120,
+    "snapshot_assessment": "insufficient_under_assumptions",
+    "source_id": "SRC-004",
+    "source_locator": "赶课案例!A8:U8; demo_cases.json:C007"
+  },
+  {
+    "scenario_id": "C008",
+    "from_meeting_id": "M037",
+    "from_building": "YEUNG",
+    "from_room": "G7510",
+    "to_meeting_id": "M039",
+    "to_building": "LI",
+    "to_room": "3508",
+    "gap_seconds": 600,
+    "model_id": "MODEL-001",
+    "snapshot_route_status": "candidate_path",
+    "snapshot_min_seconds": 535,
+    "snapshot_max_seconds": 2860,
+    "buffer_seconds": 120,
+    "snapshot_assessment": "insufficient_under_assumptions",
+    "source_id": "SRC-004",
+    "source_locator": "赶课案例!A9:U9; demo_cases.json:C008"
+  },
+  {
+    "scenario_id": "C009",
+    "from_meeting_id": "M037",
+    "from_building": "YEUNG",
+    "from_room": "G7510",
+    "to_meeting_id": "M041",
+    "to_building": "LI",
+    "to_room": "2505",
+    "gap_seconds": 600,
+    "model_id": "MODEL-001",
+    "snapshot_route_status": "insufficient_data",
+    "snapshot_min_seconds": null,
+    "snapshot_max_seconds": null,
+    "buffer_seconds": 120,
+    "snapshot_assessment": "insufficient_route_evidence",
+    "source_id": "SRC-004",
+    "source_locator": "赶课案例!A10:U10; demo_cases.json:C009"
+  }
+]
+
+SQL actually executed:
+-- M2 snapshots are historical, uncalibrated examples, not current route calculations.
+WITH params AS (
+    SELECT DATE '2026-10-21' AS occurrence_date, 900::integer AS maximum_gap_seconds
+)
+SELECT c.scenario_id,
+       before_meeting.meeting_id AS from_meeting_id,
+       before_meeting.raw_building_code AS from_building,
+       before_meeting.raw_room_code AS from_room,
+       after_meeting.meeting_id AS to_meeting_id,
+       after_meeting.raw_building_code AS to_building,
+       after_meeting.raw_room_code AS to_room,
+       extract(epoch FROM (after_meeting.start_time - before_meeting.end_time))::integer AS gap_seconds,
+       c.model_id,
+       c.expected_result->>'route_status' AS snapshot_route_status,
+       (c.expected_result->>'model_time_min_seconds')::integer AS snapshot_min_seconds,
+       (c.expected_result->>'model_time_max_seconds')::integer AS snapshot_max_seconds,
+       (c.expected_result->>'buffer_seconds')::integer AS buffer_seconds,
+       c.expected_result->>'simulation_assessment' AS snapshot_assessment,
+       c.source_id, c.source_locator
+FROM cityu.test_scenarios AS c
+JOIN cityu.meetings AS before_meeting ON before_meeting.meeting_id = c.from_meeting_id
+JOIN cityu.meetings AS after_meeting ON after_meeting.meeting_id = c.to_meeting_id
+CROSS JOIN params AS p
+WHERE c.origin = 'curated_case'
+  AND before_meeting.raw_building_code <> after_meeting.raw_building_code
+  AND before_meeting.weekday = extract(isodow FROM p.occurrence_date)::integer
+  AND after_meeting.weekday = before_meeting.weekday
+  AND p.occurrence_date BETWEEN before_meeting.start_date AND before_meeting.end_date
+  AND p.occurrence_date BETWEEN after_meeting.start_date AND after_meeting.end_date
+  AND extract(epoch FROM (after_meeting.start_time - before_meeting.end_time)) <= p.maximum_gap_seconds
+ORDER BY gap_seconds, c.scenario_id;
+
+EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT):
+Sort  (cost=13.56..13.56 rows=1 width=171) (actual time=0.072..0.073 rows=9 loops=1)
+  Sort Key: ((EXTRACT(epoch FROM (after_meeting.start_time - before_meeting.end_time)))::integer), c.scenario_id
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=11
+  ->  Hash Join  (cost=6.02..13.55 rows=1 width=171) (actual time=0.049..0.065 rows=9 loops=1)
+        Hash Cond: (c.to_meeting_id = after_meeting.meeting_id)
+        Join Filter: ((before_meeting.raw_building_code <> after_meeting.raw_building_code) AND (EXTRACT(epoch FROM (after_meeting.start_time - before_meeting.end_time)) <= '900'::numeric))
+        Rows Removed by Join Filter: 4
+        Buffers: shared hit=11
+        ->  Hash Join  (cost=3.01..10.47 rows=10 width=788) (actual time=0.023..0.031 rows=13 loops=1)
+              Hash Cond: (c.from_meeting_id = before_meeting.meeting_id)
+              Buffers: shared hit=9
+              ->  Seq Scan on test_scenarios c  (cost=0.00..7.38 rows=30 width=770) (actual time=0.005..0.010 rows=30 loops=1)
+                    Filter: (origin = 'curated_case'::text)
+                    Buffers: shared hit=7
+              ->  Hash  (cost=2.82..2.82 rows=15 width=23) (actual time=0.009..0.009 rows=14 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=2
+                    ->  Seq Scan on meetings before_meeting  (cost=0.00..2.82 rows=15 width=23) (actual time=0.003..0.007 rows=14 loops=1)
+                          Filter: (('2026-10-21'::date >= start_date) AND ('2026-10-21'::date <= end_date) AND (weekday = 3))
+                          Rows Removed by Filter: 33
+                          Buffers: shared hit=2
+        ->  Hash  (cost=2.82..2.82 rows=15 width=23) (actual time=0.015..0.015 rows=14 loops=1)
+              Buckets: 1024  Batches: 1  Memory Usage: 9kB
+              Buffers: shared hit=2
+              ->  Seq Scan on meetings after_meeting  (cost=0.00..2.82 rows=15 width=23) (actual time=0.006..0.011 rows=14 loops=1)
+                    Filter: (('2026-10-21'::date >= start_date) AND ('2026-10-21'::date <= end_date) AND (weekday = 3))
+                    Rows Removed by Filter: 33
+                    Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=6
+Planning Time: 0.222 ms
+Execution Time: 0.100 ms

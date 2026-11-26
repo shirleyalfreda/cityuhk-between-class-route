@@ -1,0 +1,118 @@
+Dataset: synthetic
+Index phase: indexed
+Returned rows during warm-up: 10
+First up to 3 rows (JSON):
+[
+  {
+    "edge_id": "SYN-E0000001",
+    "from_node_id": "SYN-N0000001",
+    "to_node_id": "SYN-N0000002",
+    "edge_type": "corridor",
+    "has_steps": "unknown",
+    "evidence_status": "inferred",
+    "time_min_seconds": 15,
+    "time_max_seconds": 90,
+    "time_model_id": "SYN-MODEL",
+    "source_id": "SRC-SYN",
+    "title": "Artificial benchmark generator",
+    "url": null,
+    "verification_status": "synthetic",
+    "source_locator": "generated:edge:1",
+    "verified_on": "2026-11-25",
+    "reliability_notes": "Deterministic generated data; not a CityUHK timetable or route.",
+    "notes": "Synthetic only"
+  },
+  {
+    "edge_id": "SYN-E0010001",
+    "from_node_id": "SYN-N0000001",
+    "to_node_id": "SYN-N0000003",
+    "edge_type": "corridor",
+    "has_steps": "unknown",
+    "evidence_status": "inferred",
+    "time_min_seconds": 15,
+    "time_max_seconds": 90,
+    "time_model_id": "SYN-MODEL",
+    "source_id": "SRC-SYN",
+    "title": "Artificial benchmark generator",
+    "url": null,
+    "verification_status": "synthetic",
+    "source_locator": "generated:edge:10001",
+    "verified_on": "2026-11-25",
+    "reliability_notes": "Deterministic generated data; not a CityUHK timetable or route.",
+    "notes": "Synthetic only"
+  },
+  {
+    "edge_id": "SYN-E0020001",
+    "from_node_id": "SYN-N0000001",
+    "to_node_id": "SYN-N0000004",
+    "edge_type": "corridor",
+    "has_steps": "unknown",
+    "evidence_status": "inferred",
+    "time_min_seconds": 15,
+    "time_max_seconds": 90,
+    "time_model_id": "SYN-MODEL",
+    "source_id": "SRC-SYN",
+    "title": "Artificial benchmark generator",
+    "url": null,
+    "verification_status": "synthetic",
+    "source_locator": "generated:edge:20001",
+    "verified_on": "2026-11-25",
+    "reliability_notes": "Deterministic generated data; not a CityUHK timetable or route.",
+    "notes": "Synthetic only"
+  }
+]
+
+SQL actually executed:
+-- An outgoing directed edge is a documented candidate, not an accessibility guarantee.
+WITH params AS (
+    SELECT 'SYN-N0000001'::text AS from_node_id
+)
+SELECT e.edge_id, e.from_node_id, e.to_node_id, e.edge_type,
+       CASE WHEN e.has_steps IS NULL THEN 'unknown'
+            WHEN e.has_steps THEN 'true' ELSE 'false' END AS has_steps,
+       e.evidence_status, e.time_min_seconds, e.time_max_seconds, e.time_model_id,
+       evidence.source_id, evidence.title, evidence.url, evidence.verification_status,
+       e.source_locator, e.verified_on, evidence.reliability_notes, e.notes
+FROM cityu.route_edges AS e
+CROSS JOIN params AS p
+JOIN LATERAL (
+    SELECT s.source_id, s.title, s.url, s.verification_status, s.reliability_notes
+    FROM cityu.sources AS s
+    WHERE s.source_id = e.primary_source_id
+    UNION ALL
+    SELECT s.source_id, s.title, s.url, s.verification_status, s.reliability_notes
+    FROM cityu.edge_additional_sources AS x
+    JOIN cityu.sources AS s ON s.source_id = x.source_id
+    WHERE x.edge_id = e.edge_id
+) AS evidence ON true
+WHERE e.from_node_id = p.from_node_id
+ORDER BY e.edge_id, evidence.source_id;
+
+EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT):
+Sort  (cost=63.78..63.83 rows=20 width=291) (actual time=0.083..0.084 rows=10 loops=1)
+  Sort Key: e.edge_id, s.source_id
+  Sort Method: quicksort  Memory: 27kB
+  Buffers: shared hit=23
+  ->  Nested Loop  (cost=4.50..63.35 rows=20 width=291) (actual time=0.020..0.074 rows=10 loops=1)
+        Buffers: shared hit=23
+        ->  Bitmap Heap Scan on route_edges e  (cost=4.50..42.70 rows=10 width=123) (actual time=0.015..0.022 rows=10 loops=1)
+              Recheck Cond: (from_node_id = 'SYN-N0000001'::text)
+              Heap Blocks: exact=10
+              Buffers: shared hit=13
+              ->  Bitmap Index Scan on idx_route_edges_from  (cost=0.00..4.49 rows=10 width=0) (actual time=0.008..0.008 rows=10 loops=1)
+                    Index Cond: (from_node_id = 'SYN-N0000001'::text)
+                    Buffers: shared hit=3
+        ->  Append  (cost=0.00..2.04 rows=2 width=145) (actual time=0.003..0.005 rows=1 loops=10)
+              Buffers: shared hit=10
+              ->  Seq Scan on sources s  (cost=0.00..1.01 rows=1 width=145) (actual time=0.001..0.001 rows=1 loops=10)
+                    Filter: (source_id = e.primary_source_id)
+                    Buffers: shared hit=10
+              ->  Nested Loop  (cost=0.00..1.02 rows=1 width=145) (actual time=0.002..0.002 rows=0 loops=10)
+                    Join Filter: (x.source_id = s_1.source_id)
+                    ->  Seq Scan on edge_additional_sources x  (cost=0.00..0.00 rows=1 width=32) (actual time=0.000..0.000 rows=0 loops=10)
+                          Filter: (edge_id = e.edge_id)
+                    ->  Seq Scan on sources s_1  (cost=0.00..1.01 rows=1 width=145) (never executed)
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.144 ms
+Execution Time: 0.110 ms

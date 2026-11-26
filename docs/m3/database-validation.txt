@@ -1,0 +1,31 @@
+=== Parser unit tests ===
+test_date_with_nonmidnight_time_is_rejected (test_import_parser.ImportParserTests.test_date_with_nonmidnight_time_is_rejected) ... ok
+test_invalid_candidate_path_is_rejected (test_import_parser.ImportParserTests.test_invalid_candidate_path_is_rejected) ... ok
+test_out_of_scope_location_and_unknown_steps_are_not_fabricated (test_import_parser.ImportParserTests.test_out_of_scope_location_and_unknown_steps_are_not_fabricated) ... ok
+test_room_and_floor_normalization_preserves_meaningful_hyphens (test_import_parser.ImportParserTests.test_room_and_floor_normalization_preserves_meaningful_hyphens) ... ok
+test_workbook_hash_mismatch_is_rejected (test_import_parser.ImportParserTests.test_workbook_hash_mismatch_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.049s
+
+OK
+
+Exit code: 0
+
+=== PostgreSQL constraint, rollback, and repeat-import checks ===
+Unmapped meeting retained: M021 ICP UG-101 (venue_id is NULL)
+PASS: invalid class time 23514
+PASS: invalid weekday 23514
+PASS: invalid CRN 23514
+PASS: mismatched venue 23503
+PASS: missing edge source 23503
+PASS: inverted edge estimate 23514
+PASS: meeting plus manual item 23514
+PASS: duplicate CRN within batch 23505
+PASS: normalization, unknown steps and the unmapped ICP meeting
+Imported 25 sources, 133 venues, 89 nodes, 171 edges, 25 courses, 40 sections, 47 meetings and 30 hypothetical cases.
+The workbook does not record an academic term or original per-record query dates.
+PASS: all managed table counts and row digests match after repeat import
+PASS: invalid import rolled back all preceding writes
+
+Exit code: 0

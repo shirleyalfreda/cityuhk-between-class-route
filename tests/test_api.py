@@ -175,7 +175,11 @@ def test_batch_rejects_empty_pair_list(client):
 def test_openapi_document_is_available(client):
     schema = client.get("/openapi.json").json()
     assert "/api/route" in schema["paths"]
-    enum = schema["paths"]["/api/route"]["get"]["parameters"][2]["schema"]["enum"]
+    parameters = schema["paths"]["/api/route"]["get"]["parameters"]
+    mode_schema = next(parameter["schema"] for parameter in parameters if parameter["name"] == "mode")
+    if "$ref" in mode_schema:
+        mode_schema = schema["components"]["schemas"][mode_schema["$ref"].split("/")[-1]]
+    enum = mode_schema["enum"]
     assert set(enum) == {"ordinary", "step_free_confirmed", "step_free_candidate"}
 
 

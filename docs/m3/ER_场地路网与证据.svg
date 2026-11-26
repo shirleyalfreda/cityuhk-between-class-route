@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3480" height="2050" viewBox="0 0 3480 2050">
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="70" y="88" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="50" font-weight="bold" fill="#172439">ER 图 2：场地、路网与证据</text>
+<text x="72" y="137" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="25" font-weight="normal" fill="#42556a">主来源直接关联 sources；多来源通过附加来源表保存。完整约束以迁移脚本为准。</text>
+<text x="72" y="178" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="25" font-weight="normal" fill="#42556a">箭头指向被引用表；实线=必填外键，虚线=可空外键。PK=主键，FK=外键。</text>
+<polyline points="840,780 675,780" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="675.0,780.0 689.2,772.6 689.2,787.4" fill="#53677f"/>
+<polyline points="1640,755 1440,755" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="1440.0,755.0 1454.2,747.6 1454.2,762.4" fill="#53677f"/>
+<polyline points="2550,780 2280,780" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="2280.0,780.0 2294.2,772.6 2294.2,787.4" fill="#53677f"/>
+<polyline points="1140,1160 1140,875" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="1140.0,875.0 1147.4,889.2 1132.6,889.2" fill="#53677f"/>
+<polyline points="1440,1300 1535,1300 1535,840 1640,840" fill="none" stroke="#53677f" stroke-width="4" stroke-dasharray="12 10" />
+<polygon points="1640.0,840.0 1625.8,847.4 1625.8,832.6" fill="#53677f"/>
+<polyline points="1640,1260 1440,1260" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="1440.0,1260.0 1454.2,1252.6 1454.2,1267.4" fill="#53677f"/>
+<polyline points="2280,1255 2550,1255" fill="none" stroke="#53677f" stroke-width="4" stroke-dasharray="12 10" />
+<polygon points="2550.0,1255.0 2535.8,1262.4 2535.8,1247.6" fill="#53677f"/>
+<polyline points="2550,1610 2410,1610 2410,1410 2280,1410" fill="none" stroke="#53677f" stroke-width="4" stroke-dasharray="12 10" />
+<polygon points="2280.0,1410.0 2294.2,1402.6 2294.2,1417.4" fill="#53677f"/>
+<polyline points="2010,1780 2010,1455" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="2010.0,1455.0 2017.4,1469.2 2002.6,1469.2" fill="#53677f"/>
+<polyline points="1200,1780 1200,1445" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="1200.0,1445.0 1207.4,1459.2 1192.6,1459.2" fill="#53677f"/>
+<polyline points="2870,1820 2870,1795" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="2870.0,1795.0 2877.4,1809.2 2862.6,1809.2" fill="#53677f"/>
+<polyline points="400,1780 400,1700 1535,1700 1535,850 1640,850" fill="none" stroke="#53677f" stroke-width="4" />
+<polygon points="1640.0,850.0 1625.8,857.4 1625.8,842.6" fill="#53677f"/>
+<rect x="75" y="235" width="600" height="220" rx="13" fill="#fff2dc" stroke="#a35413" stroke-width="3"/>
+<rect x="77" y="237" width="596" height="46" fill="#a35413"/>
+<text x="91" y="267" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">sources</text>
+<text x="93" y="315" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK source_id</text>
+<text x="93" y="351" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">title, URL, accessed_on</text>
+<text x="93" y="387" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">verification_status, reliability_notes</text>
+<rect x="75" y="705" width="600" height="150" rx="13" fill="#e8f7ed" stroke="#267744" stroke-width="3"/>
+<rect x="77" y="707" width="596" height="46" fill="#267744"/>
+<text x="91" y="737" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">buildings</text>
+<text x="93" y="785" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK building_code</text>
+<rect x="840" y="690" width="600" height="185" rx="13" fill="#e8f7ed" stroke="#267744" stroke-width="3"/>
+<rect x="842" y="692" width="596" height="46" fill="#267744"/>
+<text x="856" y="722" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">floors</text>
+<text x="858" y="770" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK, FK building_code → buildings</text>
+<text x="858" y="806" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK floor_code</text>
+<rect x="1640" y="630" width="640" height="280" rx="13" fill="#e8f7ed" stroke="#267744" stroke-width="3"/>
+<rect x="1642" y="632" width="636" height="46" fill="#267744"/>
+<text x="1656" y="662" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">venues</text>
+<text x="1658" y="710" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK venue_id</text>
+<text x="1658" y="746" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK building_code + floor_code → floors</text>
+<text x="1658" y="782" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">room_code_raw / normalized</text>
+<text x="1658" y="818" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK primary_source_id → sources</text>
+<text x="1658" y="854" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">source_locator, verified_on</text>
+<rect x="2550" y="680" width="700" height="200" rx="13" fill="#e8f7ed" stroke="#267744" stroke-width="3"/>
+<rect x="2552" y="682" width="696" height="46" fill="#267744"/>
+<text x="2566" y="712" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">venue_aliases</text>
+<text x="2568" y="760" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK building_code + room_code_raw</text>
+<text x="2568" y="796" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK venue_id / building / room → venues</text>
+<text x="2568" y="832" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK source_id → sources</text>
+<rect x="840" y="1160" width="600" height="285" rx="13" fill="#e8f8f8" stroke="#19747c" stroke-width="3"/>
+<rect x="842" y="1162" width="596" height="46" fill="#19747c"/>
+<text x="856" y="1192" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">route_nodes</text>
+<text x="858" y="1240" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK node_id</text>
+<text x="858" y="1276" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK building_code + floor_code → floors</text>
+<text x="858" y="1312" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? venue_id + building + floor → venues</text>
+<text x="858" y="1348" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK primary_source_id → sources</text>
+<text x="858" y="1384" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">evidence_status, source_locator</text>
+<rect x="1640" y="1160" width="640" height="295" rx="13" fill="#e8f8f8" stroke="#19747c" stroke-width="3"/>
+<rect x="1642" y="1162" width="636" height="46" fill="#19747c"/>
+<text x="1656" y="1192" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">route_edges</text>
+<text x="1658" y="1240" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK edge_id</text>
+<text x="1658" y="1276" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK from_node_id / to_node_id → route_nodes</text>
+<text x="1658" y="1312" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK primary_source_id → sources</text>
+<text x="1658" y="1348" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? time_model_id → time_models</text>
+<text x="1658" y="1384" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">has_steps: true / false / NULL</text>
+<text x="1658" y="1420" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">evidence_status, time_min / max</text>
+<rect x="2550" y="1190" width="700" height="180" rx="13" fill="#e8f8f8" stroke="#19747c" stroke-width="3"/>
+<rect x="2552" y="1192" width="696" height="46" fill="#19747c"/>
+<text x="2566" y="1222" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">time_models</text>
+<text x="2568" y="1270" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK model_id</text>
+<text x="2568" y="1306" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">configuration (JSON)</text>
+<rect x="2550" y="1560" width="700" height="235" rx="13" fill="#e8f8f8" stroke="#19747c" stroke-width="3"/>
+<rect x="2552" y="1562" width="696" height="46" fill="#19747c"/>
+<text x="2566" y="1592" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">coverage_gaps</text>
+<text x="2568" y="1640" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK gap_id</text>
+<text x="2568" y="1676" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? related_venue_id / node_id / edge_id</text>
+<text x="2568" y="1712" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">FK? primary_source_id → sources</text>
+<text x="2568" y="1748" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">description, impact, status</text>
+<rect x="75" y="1780" width="650" height="155" rx="13" fill="#fff9e9" stroke="#8d6a11" stroke-width="3"/>
+<rect x="77" y="1782" width="646" height="46" fill="#8d6a11"/>
+<text x="91" y="1812" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">venue_additional_sources</text>
+<text x="93" y="1860" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK/FK venue_id → venues</text>
+<text x="93" y="1896" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK/FK source_id → sources</text>
+<rect x="880" y="1780" width="650" height="155" rx="13" fill="#fff9e9" stroke="#8d6a11" stroke-width="3"/>
+<rect x="882" y="1782" width="646" height="46" fill="#8d6a11"/>
+<text x="896" y="1812" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">node_additional_sources</text>
+<text x="898" y="1860" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK/FK node_id → route_nodes</text>
+<text x="898" y="1896" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK/FK source_id → sources</text>
+<rect x="1685" y="1780" width="650" height="155" rx="13" fill="#fff9e9" stroke="#8d6a11" stroke-width="3"/>
+<rect x="1687" y="1782" width="646" height="46" fill="#8d6a11"/>
+<text x="1701" y="1812" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">edge_additional_sources</text>
+<text x="1703" y="1860" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK/FK edge_id → route_edges</text>
+<text x="1703" y="1896" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK/FK source_id → sources</text>
+<rect x="2490" y="1820" width="760" height="150" rx="13" fill="#fff9e9" stroke="#8d6a11" stroke-width="3"/>
+<rect x="2492" y="1822" width="756" height="46" fill="#8d6a11"/>
+<text x="2506" y="1852" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="27" font-weight="bold" fill="#ffffff">gap_additional_sources</text>
+<text x="2508" y="1900" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK/FK gap_id → coverage_gaps</text>
+<text x="2508" y="1936" font-family="Microsoft YaHei, DejaVu Sans, sans-serif" font-size="23" font-weight="normal" fill="#172439">PK/FK source_id → sources</text>
+</svg>

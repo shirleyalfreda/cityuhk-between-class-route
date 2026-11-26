@@ -1,0 +1,98 @@
+=== Check fresh database does not exist ===
+0
+
+Exit code: 0
+
+=== Create empty database ===
+
+Exit code: 0
+
+=== Apply initial schema ===
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE VIEW
+INSERT 0 1
+COMMIT
+
+Exit code: 0
+
+=== Import first time ===
+Unmapped meeting retained: M021 ICP UG-101 (venue_id is NULL)
+Imported 25 sources, 133 venues, 89 nodes, 171 edges, 25 courses, 40 sections, 47 meetings and 30 hypothetical cases.
+The workbook does not record an academic term or original per-record query dates.
+
+Exit code: 0
+
+=== Import identical inputs again ===
+Unmapped meeting retained: M021 ICP UG-101 (venue_id is NULL)
+Imported 25 sources, 133 venues, 89 nodes, 171 edges, 25 courses, 40 sections, 47 meetings and 30 hypothetical cases.
+The workbook does not record an academic term or original per-record query dates.
+
+Exit code: 0
+
+=== Verify constraints, repeat import, and rollback ===
+Unmapped meeting retained: M021 ICP UG-101 (venue_id is NULL)
+PASS: invalid class time 23514
+PASS: invalid weekday 23514
+PASS: invalid CRN 23514
+PASS: mismatched venue 23503
+PASS: missing edge source 23503
+PASS: inverted edge estimate 23514
+PASS: meeting plus manual item 23514
+PASS: duplicate CRN within batch 23505
+PASS: normalization, unknown steps and the unmapped ICP meeting
+Imported 25 sources, 133 venues, 89 nodes, 171 edges, 25 courses, 40 sections, 47 meetings and 30 hypothetical cases.
+The workbook does not record an academic term or original per-record query dates.
+PASS: all managed table counts and row digests match after repeat import
+PASS: invalid import rolled back all preceding writes
+
+Exit code: 0
+
+=== Apply query indexes ===
+BEGIN
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+INSERT 0 1
+COMMIT
+
+Exit code: 0
+
+=== Verify queries and snapshot boundaries ===
+PASS: C007 and insufficient-data snapshots, ICP, edge evidence, zero/overlap and dates
+Synthetic test schedules are rolled back.
+
+Exit code: 0
+
+=== Capture fresh query plans ===
+Captured 5 PostgreSQL plans for real in ..\..\freshproof-explain
+
+Exit code: 0

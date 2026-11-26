@@ -1,0 +1,34 @@
+{
+  "dataset_id": "M3-WORKBOOK-SRC004",
+  "classification": "user-supplied course sample; individual timetable records not independently verified in this delivery",
+  "workbook": "课程节次.xlsx",
+  "workbook_sha256": "b07564ccd525b03cf7b0b0314a9d5707c7bebd15aed94c0095ce57f43384ee12",
+  "workbook_source_id": "SRC-004",
+  "workbook_source_url": "https://github.com/shirleyalfreda/cityuhk-between-class-route/blob/main/%E8%AF%BE%E7%A8%8B%E8%8A%82%E6%AC%A1.xlsx",
+  "workbook_review_date_recorded_by_m2": "2026-11-24",
+  "original_timetable_query_date": null,
+  "original_timetable_query_url_per_record": null,
+  "academic_term": null,
+  "counts": {
+    "distinct_courses": 25,
+    "sections": 40,
+    "meeting_patterns": 47,
+    "hypothetical_cases": 30
+  },
+  "sheet_locators": {
+    "sections": "课程节次!A2:F41",
+    "meeting_patterns": "上课安排!A2:L48",
+    "hypothetical_cases": "赶课案例!A2:U31"
+  },
+  "official_lookup_reference": {
+    "url": "https://banweb.cityu.edu.hk/pls/PROD/hwscrssh_cityu.P_CrseSearch",
+    "status": "reference only; direct retrieval was blocked, not used as evidence for individual rows"
+  },
+  "limitations": [
+    "The workbook does not supply an academic term or the original timetable-query date and URL for each record.",
+    "The M2 review date refers to the workbook, not necessarily the original timetable query.",
+    "Date ranges and weekdays are recurring patterns; holidays, cancellations and changes are not represented.",
+    "The 30 cases are hypothetical combinations and are not personal student schedules.",
+    "Do not add school passwords, login sessions, or personal schedules to the repository."
+  ]
+}
