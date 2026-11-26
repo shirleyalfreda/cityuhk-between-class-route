@@ -43,6 +43,18 @@ Open http://127.0.0.1:8000/docs for the interactive OpenAPI UI. The service read
 at start-up; set `ROUTE_DATA_DIR` to point elsewhere and `ROUTE_DATA_SOURCE=postgres` + `ROUTE_POSTGRES_DSN` once M3's
 schema is imported. Full contract: `docs/api.md`; algorithm notes: `backend/README.md`.
 
+### Frontend (M5, React)
+
+With the backend running, open another terminal from the repository root:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:5173. The development server proxies `/api` to the backend. Frontend setup, source links and limitations are documented in `frontend/README.md`.
+
 Run the test suite from the repository root:
 
 ```bash
