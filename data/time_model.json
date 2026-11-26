@@ -1,0 +1,72 @@
+{
+  "model_id": "MODEL-001",
+  "version": "0.2-alternative-handover",
+  "status": "uncalibrated",
+  "purpose": "prototype_simulation",
+  "created_on": "2026-11-24",
+  "provenance": "Author-defined configurable assumptions for prototype simulation; no field measurements or statistical calibration.",
+  "use_for_navigation": false,
+  "time_unit": "seconds",
+  "safety_buffer_seconds": 120,
+  "lift_wait_min_seconds": 30,
+  "lift_wait_max_seconds": 180,
+  "lift_wait_rule": "Add once per contiguous sequence of lift edges. Compound other edge already includes assumed wait.",
+  "horizontal_distance_meters": null,
+  "horizontal_distance_status": "not_measured",
+  "edge_rules": {
+    "corridor": {
+      "min_seconds": 15,
+      "max_seconds": 90,
+      "basis": "Fixed budget per topological corridor segment; length unmeasured and segmentation affects totals."
+    },
+    "building_link": {
+      "min_seconds": 60,
+      "max_seconds": 300,
+      "basis": "Assumed budget per candidate building connection; distance unmeasured."
+    },
+    "stairs": {
+      "min_seconds": 20,
+      "max_seconds": 120,
+      "basis": "Assumed budget per stair segment; number of steps unmeasured."
+    },
+    "escalator": {
+      "min_seconds": 20,
+      "max_seconds": 90,
+      "basis": "Assumed budget per escalator segment; length and operating direction unmeasured."
+    },
+    "other": {
+      "min_seconds": 120,
+      "max_seconds": 600,
+      "basis": "Compound segment budget, including one assumed wait; do not add lift waiting again."
+    }
+  },
+  "lift_seconds_per_floor": [
+    5,
+    20
+  ],
+  "limitations": [
+    "Numerical ranges are illustrative assumptions, not measured bounds or confidence intervals.",
+    "Indoor step-free status and real-time lift availability remain unknown.",
+    "Graph segmentation changes fixed per-edge budget. Calibrate before treating estimates as travel guidance."
+  ],
+  "routing_policy": {
+    "ordinary_mode": "Allow candidate directed edges, including inferred topology. Label every result as an unconfirmed candidate.",
+    "confirmed_step_free_mode": "Require every edge to have has_steps=false AND evidence_status=official. Unknown steps or inferred edges cannot establish confirmed step-free access.",
+    "step_free_candidate_mode": "Optionally exclude has_steps=true and escalators/stairs; unknown-step edges may be displayed only as unconfirmed candidates, never accessible guidance.",
+    "missing_endpoint_or_path": {
+      "status": "insufficient_data",
+      "time_min_seconds": null,
+      "time_max_seconds": null,
+      "meaning": "Available evidence does not establish a path; this does not prove physical unreachability."
+    },
+    "same_room": {
+      "status": "same_room",
+      "movement_seconds": 0,
+      "meaning": "Only when both stable venue identifiers match. This is a scheduling case, not a verified accessible route. Keep the safety buffer separate."
+    },
+    "route_selection": "For a prototype, minimize the assumed upper time budget with (node, previous_edge_is_lift) states. Add waiting once per contiguous lift sequence. This is not a real-world fastest-route claim.",
+    "interval_assessment": "Compare travel interval plus buffer with the class gap: upper+buffer<=gap => sufficient_under_assumptions; lower+buffer>gap => insufficient_under_assumptions; otherwise uncertain_under_assumptions.",
+    "unknown_values": "CSV empty optional values import as NULL; has_steps=unknown is distinct from false. Unknown route time is JSON null, never zero.",
+    "live_lift_status": "unknown; no live availability feed"
+  }
+}

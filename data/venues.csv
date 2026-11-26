@@ -1,0 +1,134 @@
+﻿venue_id,building_code,room_code_raw,floor_label,venue_name,venue_type,source_id,source_locator,verified_on,notes
+VEN-0001,YEUNG,P1402,First Floor,,classroom,SRC-001,YEUNG table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0002,YEUNG,P1615,First Floor,,classroom,SRC-001,YEUNG table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0003,YEUNG,B4302,Fourth Floor,,classroom,SRC-001,YEUNG table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0004,YEUNG,B4702,Fourth Floor,,classroom,SRC-001,YEUNG table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0005,YEUNG,G4302,Fourth Floor,,classroom,SRC-001,YEUNG table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0006,YEUNG,G4702,Fourth Floor,,classroom,SRC-001,YEUNG table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0007,YEUNG,P4302,Fourth Floor,,classroom,SRC-001,YEUNG table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0008,YEUNG,P4701,Fourth Floor,,classroom,SRC-001,YEUNG table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0009,YEUNG,P4703,Fourth Floor,,classroom,SRC-001,YEUNG table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0010,YEUNG,P4704,Fourth Floor,,classroom,SRC-001,YEUNG table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0011,YEUNG,Y4302,Fourth Floor,,classroom,SRC-001,YEUNG table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0012,YEUNG,Y4702,Fourth Floor,,classroom,SRC-001,YEUNG table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0013,YEUNG,LT1,Fourth Floor,Tin Ka Ping Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT1,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0014,YEUNG,LT2,Fourth Floor,Mr and Mrs Sze Chi Ching Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT2,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0015,YEUNG,LT3,Fourth Floor,C Y Sun Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT3,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0016,YEUNG,LT4,Fourth Floor,Mr & Mrs David T F Chow Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT4,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0017,YEUNG,LT5,Fourth Floor,Mr and Mrs Lau Tat Chuen Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT5,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0018,YEUNG,LT6,Fourth Floor,Chan Kei Biu Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT6,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0019,YEUNG,LT7,Fourth Floor,Lily Chiang Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT7,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0020,YEUNG,LT8,Fourth Floor,F.A.M. Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT8,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0021,YEUNG,LT9,Fourth Floor,SAE Magnetics Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT9,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0022,YEUNG,LT10,Fourth Floor,Peter Ho Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT10,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0023,YEUNG,LT11,Fourth Floor,John Chan Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT11,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0024,YEUNG,LT12,Fourth Floor,Mr & Mrs Ho Chun Hung Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT12,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0025,YEUNG,LT13,Fourth Floor,Jennifer and Haywood Cheung Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT13,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0026,YEUNG,LT14,Fourth Floor,Leung Ko Yuk Tak Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT14,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0027,YEUNG,LT15,Fourth Floor,CMA Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT15,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0028,YEUNG,LT16,Fourth Floor,Benjamin Kwok Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT16,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0029,YEUNG,LT17,Fourth Floor,Wong To Yick Tong Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT17,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0030,YEUNG,LT18,Fourth Floor,Mr & Mrs Chan Hon Pun Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / lecture_theatre; SRC-024 / Location / YEUNG / LT18,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0031,BOC,LT401,Fourth Floor,Herbalgy Lecture Theatre,lecture_theatre,SRC-001;SRC-024,YEUNG table / Fourth Floor / Lecture Theatres / LT401# and # footnote; SRC-024 / Location / BOC / LT401,2026-11-24,The source shows LT401#; # is a footnote marker. The footnote places the venue in BOC. Store the room identifier as LT401.
+VEN-0032,YEUNG,B5207,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0033,YEUNG,B5208,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0034,YEUNG,B5209,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0035,YEUNG,B5210,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0036,YEUNG,B5211,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0037,YEUNG,B5307,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0038,YEUNG,B5308,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0039,YEUNG,B5309,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0040,YEUNG,B5310,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0041,YEUNG,B5311,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0042,YEUNG,G5214,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0043,YEUNG,G5216,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0044,YEUNG,G5314,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0045,YEUNG,G5315,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0046,YEUNG,Y5202,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0047,YEUNG,Y5203,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0048,YEUNG,Y5204,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0049,YEUNG,Y5205,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0050,YEUNG,Y5302,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0051,YEUNG,Y5303,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0052,YEUNG,Y5304,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0053,YEUNG,Y5305,Fifth Floor,,classroom,SRC-001,YEUNG table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0054,LI,1100,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0055,LI,1102,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0056,LI,1106,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0057,LI,1110,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0058,LI,1301,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0059,LI,1305,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0060,LI,1306,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0061,LI,1310,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0062,LI,1312,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0063,LI,1314,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0064,LI,1400,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0065,LI,1402,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0066,LI,1404,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0067,LI,1406,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0068,LI,1410,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0069,LI,1511,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0070,LI,1601,First Floor,,classroom,SRC-001,LI table / First Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0071,LI,1503,First Floor,Yue Hwa Lecture Theatre,lecture_theatre,SRC-001;SRC-008;SRC-022;SRC-024,LI table / First Floor / lecture_theatre; SRC-022 PDF p.1 / same room seating plan; SRC-024 / Location / LI / 1503,2026-11-24,Venue and floor are listed in the CSC directory. The proper name is supported by SRC-008. An internal seating and doorway plan is available; it does not establish the room location within the floor or access to lifts.
+VEN-0072,LI,1507,First Floor,,lecture_theatre,SRC-001;SRC-022,LI table / First Floor / lecture_theatre; SRC-022 PDF p.2 / same room seating plan,2026-11-24,Venue and floor are listed in the CSC directory. An internal seating and doorway plan is available; it does not establish the room location within the floor or access to lifts.
+VEN-0073,LI,1610,First Floor,,lecture_theatre,SRC-001;SRC-022,LI table / First Floor / lecture_theatre; SRC-022 PDF p.3 / same room seating plan,2026-11-24,Venue and floor are listed in the CSC directory. An internal seating and doorway plan is available; it does not establish the room location within the floor or access to lifts.
+VEN-0074,LI,1614,First Floor,,lecture_theatre,SRC-001;SRC-022,LI table / First Floor / lecture_theatre; SRC-022 PDF p.4 / same room seating plan,2026-11-24,Venue and floor are listed in the CSC directory. An internal seating and doorway plan is available; it does not establish the room location within the floor or access to lifts.
+VEN-0075,LI,2100,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0076,LI,2104,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0077,LI,2108,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0078,LI,2200,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0079,LI,2201,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0080,LI,2202,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0081,LI,2204,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0082,LI,2206,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0083,LI,2208,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0084,LI,2301,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0085,LI,2306,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0086,LI,2308,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0087,LI,2310,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0088,LI,2312,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0089,LI,2413,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0090,LI,2405,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0091,LI,2407,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0092,LI,2409,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0093,LI,2415,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0094,LI,2513,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0095,LI,2601,Second Floor,,classroom,SRC-001,LI table / Second Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0096,LI,2505,Second Floor,,lecture_theatre,SRC-001;SRC-022,LI table / Second Floor / lecture_theatre; SRC-022 PDF p.5 / same room seating plan,2026-11-24,Venue and floor are listed in the CSC directory. An internal seating and doorway plan is available; it does not establish the room location within the floor or access to lifts.
+VEN-0097,LI,2510,Second Floor,Wei Hing Lecture Theatre,lecture_theatre,SRC-001;SRC-022;SRC-024,LI table / Second Floor / lecture_theatre; SRC-022 PDF p.6 / same room seating plan; SRC-024 / Location / LI / 2510,2026-11-24,Venue and floor are listed in the CSC directory. An internal seating and doorway plan is available; it does not establish the room location within the floor or access to lifts.
+VEN-0098,LI,2610,Second Floor,,lecture_theatre,SRC-001;SRC-022,LI table / Second Floor / lecture_theatre; SRC-022 PDF p.7 / same room seating plan,2026-11-24,Venue and floor are listed in the CSC directory. An internal seating and doorway plan is available; it does not establish the room location within the floor or access to lifts.
+VEN-0099,LI,2614,Second Floor,,lecture_theatre,SRC-001;SRC-022,LI table / Second Floor / lecture_theatre; SRC-022 PDF p.8 / same room seating plan,2026-11-24,Venue and floor are listed in the CSC directory. An internal seating and doorway plan is available; it does not establish the room location within the floor or access to lifts.
+VEN-0100,LI,3500,Third Floor,,classroom,SRC-001,LI table / Third Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0101,LI,3601,Third Floor,,classroom,SRC-001,LI table / Third Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0102,LI,3505,Third Floor,Joseph Lee Hall,lecture_theatre,SRC-001;SRC-009;SRC-016;SRC-022;SRC-024,LI table / Third Floor / lecture_theatre; SRC-022 PDF p.9 / same room seating plan; SRC-024 / Location / LI / 3505,2026-11-24,Venue and floor are listed in the CSC directory. The proper name is supported by SRC-009 and SRC-016. An internal seating and doorway plan is available; it does not establish external corridor or lift access.
+VEN-0103,LI,3508,Third Floor,Chan Tai Ho Lecture Theatre,lecture_theatre,SRC-001;SRC-002;SRC-010;SRC-022;SRC-024,LI table / Third Floor / lecture_theatre; SRC-022 PDF p.10 / same room seating plan; SRC-024 / Location / LI / 3508,2026-11-24,The formal FMO venue directory confirms Chan Tai Ho Lecture Theatre; use this display name. A conflicting Joseph Lee label on another event page remains documented in the source history. The internal seating plan does not establish external lift access.
+VEN-0104,LI,3610,Third Floor,,teaching_studio,SRC-001;SRC-005,LI table / Third Floor / lecture_theatre,2026-11-24,Venue and floor are listed in the CSC directory. The official AV table identifies a Computer Theatre; retain teaching_studio as the dataset category.
+VEN-0105,LI,3614,Third Floor,,lecture_theatre,SRC-001;SRC-022,LI table / Third Floor / lecture_theatre; SRC-022 PDF p.11 / same room seating plan,2026-11-24,Venue and floor are listed in the CSC directory. An internal seating and doorway plan is available; it does not establish the room location within the floor or access to lifts.
+VEN-0106,LI,6603,Sixth Floor,,classroom,SRC-001;SRC-005,LI table / Sixth Floor / classroom; SRC-005 AV guide types 54–56,2026-11-24,Venue and floor are listed in the CSC directory. The AV facility table identifies a Classroom; use the more specific facility description for the venue category.
+VEN-0107,LI,6606,Sixth Floor,,classroom,SRC-001;SRC-005,LI table / Sixth Floor / classroom; SRC-005 AV guide types 54–56,2026-11-24,Venue and floor are listed in the CSC directory. The AV facility table identifies a Classroom; use the more specific facility description for the venue category.
+VEN-0108,LAU,5-203,Fifth Floor,,classroom,SRC-001,LAU table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0109,LAU,5-205,Fifth Floor,,classroom,SRC-001,LAU table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0110,LAU,5-206,Fifth Floor,,classroom,SRC-001,LAU table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0111,LAU,5-207,Fifth Floor,,classroom,SRC-001,LAU table / Fifth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0112,LAU,6-207,Sixth Floor,,classroom,SRC-001,LAU table / Sixth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0113,LAU,6-208,Sixth Floor,,classroom,SRC-001,LAU table / Sixth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0114,LAU,6-211,Sixth Floor,,classroom,SRC-001,LAU table / Sixth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0115,LAU,6-212,Sixth Floor,,classroom,SRC-001,LAU table / Sixth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0116,LAU,6-213,Sixth Floor,,classroom,SRC-001,LAU table / Sixth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0117,LAU,7-207,Seventh Floor,,classroom,SRC-001,LAU table / Seventh Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0118,LAU,7-208,Seventh Floor,,classroom,SRC-001,LAU table / Seventh Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0119,CMC,M3017,Third Floor,,lecture_theatre,SRC-001,CMC table / Third Floor / lecture_theatre,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0120,CMC,M3090,Third Floor,Shun Hing Lecture Theatre,lecture_theatre,SRC-001;SRC-024,CMC table / Third Floor / lecture_theatre; SRC-024 / Location / CMC / M3090,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0121,CMC,M4001,Fourth Floor,,classroom,SRC-001,CMC table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0122,CMC,M4003,Fourth Floor,,classroom,SRC-001,CMC table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0123,CMC,M4004,Fourth Floor,,classroom,SRC-001,CMC table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0124,CMC,M4051,Fourth Floor,,classroom,SRC-001,CMC table / Fourth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0125,CMC,M5050,Fifth Floor,Chow Sang Sang Lecture Theatre,lecture_theatre,SRC-001;SRC-024,CMC table / Fifth Floor / lecture_theatre; SRC-024 / Location / CMC / M5050,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0126,CMC,M6094,Sixth Floor,,classroom,SRC-001;SRC-005,CMC table / Sixth Floor / lecture_theatre; SRC-005 AV guide types 54–56,2026-11-24,Venue and floor are listed in the CSC directory. The AV facility table identifies a Classroom; use the more specific facility description for the venue category.
+VEN-0127,CMC,M8051,Eighth Floor,,classroom,SRC-001,CMC table / Eighth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0128,CMC,M8061,Eighth Floor,,classroom,SRC-001,CMC table / Eighth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0129,CMC,M9001,Ninth Floor,,classroom,SRC-001,CMC table / Ninth Floor / classroom,2026-11-24,Venue and floor are listed in the CSC directory.
+VEN-0130,LI,4412,4/F,,teaching_studio,SRC-005;SRC-006,"SRC-005 AV guide type 41, LI 4/F; SRC-006 LI - 4/F image / LI-4412",2026-11-24,Official venue and floor listings have been checked. The room area appears on the CSC LI Floor 4 plan.
+VEN-0131,YEUNG,B7520,7/F,,teaching_studio,SRC-005;SRC-006,"SRC-005 AV guide type 51, YEUNG 7/F; SRC-006 YEUNG - 7/F image / B7520",2026-11-24,Official venue and floor listings have been checked. The room is in the blue zone; its exact doorway and step status remain unknown.
+VEN-0132,YEUNG,G7510,7/F,,teaching_studio,SRC-005;SRC-006,"SRC-005 AV guide type 44, YEUNG 7/F; SRC-006 YEUNG - 7/F image / G7510",2026-11-24,Official venue and floor listings have been checked. The room is in the green zone; its exact doorway and step status remain unknown.
+VEN-0133,LAU,15-231,Floor 15,Applied Electromagnetics Laboratory,laboratory,SRC-007,PDF p.1 / laboratory list Lau-15-231; p.2 / upper-right LAU plan,2026-11-24,The official name is Applied Electromagnetics Laboratory. The plan shows the room identifier and lifts L1-L4; the doorway and access permissions remain unconfirmed.

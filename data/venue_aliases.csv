@@ -1,0 +1,19 @@
+﻿building_code,room_code_raw,room_code_canonical,venue_id,rule,source_id,notes
+CMC,M8061,M8061,VEN-0128,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+LAU,15-231,15-231,VEN-0133,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+LI,1406,1406,VEN-0067,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+LI,1503,1503,VEN-0071,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+LI,1507,1507,VEN-0072,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+LI,1610,1610,VEN-0073,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+LI,2505,2505,VEN-0096,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+LI,3505,3505,VEN-0102,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+LI,3508,3508,VEN-0103,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+LI,3614,3614,VEN-0105,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+LI,4412,4412,VEN-0130,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+LI,6606,6606,VEN-0107,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+YEUNG,B7520,B7520,VEN-0131,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+YEUNG,G7510,G7510,VEN-0132,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+YEUNG,LT-14,LT14,VEN-0026,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+YEUNG,LT-18,LT18,VEN-0030,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+YEUNG,LT-2,LT2,VEN-0014,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.
+YEUNG,LT-5,LT5,VEN-0017,strip_spaces_and_LT_hyphen_only,SRC-004,Retain the raw value and explicitly map only aliases present in this table.

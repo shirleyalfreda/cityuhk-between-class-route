@@ -29,4 +29,27 @@ Create a task branch from `main` and link the pull request to its issue. M1 revi
 
 ## Running the application
 
-The project is in its initialization stage. Setup, data import, test, and demo commands will be documented here once the services are integrated.
+### Backend (M4, FastAPI)
+
+Requires Python 3.9+. From the repository root:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Windows (PowerShell); use `source .venv/bin/activate` on macOS/Linux
+pip install -r backend/requirements.txt
+uvicorn backend.app.main:app --reload --port 8000
+```
+
+Open http://127.0.0.1:8000/docs for the interactive OpenAPI UI. The service reads `data/*.csv` and `data/time_model.json`
+at start-up; set `ROUTE_DATA_DIR` to point elsewhere and `ROUTE_DATA_SOURCE=postgres` + `ROUTE_POSTGRES_DSN` once M3's
+schema is imported. Full contract: `docs/api.md`; algorithm notes: `backend/README.md`.
+
+Run the test suite from the repository root:
+
+```bash
+pytest
+```
+
+### Frontend, database and scripts
+
+Setup, data import, test, and demo commands will be documented here once the services are integrated.
