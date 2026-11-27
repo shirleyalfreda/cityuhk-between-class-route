@@ -13,20 +13,18 @@ import {
   Route as RouteIcon,
   ShieldAlert,
 } from "lucide-react";
+import { splitSourceIds, venueLabel } from "../content";
 import {
   assessmentCopy,
-  edgeCopy,
-  evidenceCopy,
   formatMinuteRange,
   formatSeconds,
-  modeCopy,
-  reasonCopy,
+  getCopy,
+  interpolate,
+  localizeNodeName,
   routeTitle,
-  splitSourceIds,
-  stepCopy,
   translateDisclaimer,
-  venueLabel,
-} from "../content";
+} from "../i18n";
+import type { Language } from "../i18n";
 import type { RouteResult as RouteData } from "../types";
 import sourceIndex from "../data/sources.generated.json";
 
@@ -34,6 +32,7 @@ interface Props {
   result: RouteData | null;
   loading: boolean;
   error: string;
+  language: Language;
 }
 
 interface SourceEntry {
@@ -45,22 +44,28 @@ interface SourceEntry {
 
 const sources = sourceIndex as Record<string, SourceEntry>;
 
-export default function RouteResult({ result, loading, error }: Props) {
+export default function RouteResult({
+  result,
+  loading,
+  error,
+  language,
+}: Props) {
   const [expanded, setExpanded] = useState(false);
   useEffect(() => setExpanded(false), [result]);
+  const copy = getCopy(language);
 
   if (loading) {
     return (
       <section className="result-panel" aria-busy="true" aria-live="polite">
         <div className="result-panel-header">
-          <span className="eyebrow">路线评估</span>
-          <h2>正在整理路线资料</h2>
+          <span className="eyebrow">{copy.result.eyebrow}</span>
+          <h2>{copy.result.loadingTitle}</h2>
         </div>
         <div className="loading-state">
           <div className="skeleton line wide" />
           <div className="skeleton line" />
           <div className="skeleton block" />
-          <p>正在查询候选路网与时间模型…</p>
+          <p>{copy.result.loadingBody}</p>
         </div>
       </section>
     );
@@ -70,16 +75,14 @@ export default function RouteResult({ result, loading, error }: Props) {
     return (
       <section className="result-panel" aria-live="polite">
         <div className="result-panel-header">
-          <span className="eyebrow">路线评估</span>
-          <h2>暂时无法完成评估</h2>
+          <span className="eyebrow">{copy.result.eyebrow}</span>
+          <h2>{copy.result.errorTitle}</h2>
         </div>
         <div className="error-state" role="alert">
           <AlertCircle size={30} aria-hidden="true" />
-          <h3>请稍后再试</h3>
+          <h3>{copy.result.errorHeading}</h3>
           <p>{error}</p>
-          <p className="muted">
-            如在本地运行，请先启动 FastAPI 服务，再重新提交查询。
-          </p>
+          <p className="muted">{copy.result.errorHelp}</p>
         </div>
       </section>
     );
@@ -87,13 +90,11 @@ export default function RouteResult({ result, loading, error }: Props) {
 
   if (!result) {
     return (
-      <section className="result-panel" aria-label="路线结果">
+      <section className="result-panel" aria-label={copy.result.emptyLabel}>
         <div className="result-panel-header">
-          <span className="eyebrow">路线评估</span>
-          <h2>让下一段路更清楚</h2>
-          <p>
-            选择两间教室与课间时间，即可查看候选路线、估算时长及资料的边界。
-          </p>
+          <span className="eyebrow">{copy.result.eyebrow}</span>
+          <h2>{copy.result.emptyTitle}</h2>
+          <p>{copy.result.emptyBody}</p>
         </div>
         <div className="empty-visual" aria-hidden="true">
           <div className="empty-node start">
@@ -109,34 +110,32 @@ export default function RouteResult({ result, loading, error }: Props) {
             <span className="guidance-icon">
               <RouteIcon size={20} />
             </span>
-            <strong>连接路径</strong>
-            <small>逐段查看路线依据</small>
+            <strong>{copy.result.guidanceRoute}</strong>
+            <small>{copy.result.guidanceRouteDetail}</small>
           </div>
           <div>
             <span className="guidance-icon">
               <Clock3 size={20} />
             </span>
-            <strong>时间区间</strong>
-            <small>与课间时长比较</small>
+            <strong>{copy.result.guidanceTime}</strong>
+            <small>{copy.result.guidanceTimeDetail}</small>
           </div>
           <div>
             <span className="guidance-icon">
               <ShieldAlert size={20} />
             </span>
-            <strong>证据提示</strong>
-            <small>识别尚未确认的路段</small>
+            <strong>{copy.result.guidanceEvidence}</strong>
+            <small>{copy.result.guidanceEvidenceDetail}</small>
           </div>
         </div>
-        <p className="empty-note">
-          本页面是 DSC5003 课程项目原型，不能代替校园官方导航或现场无障碍信息。
-        </p>
+        <p className="empty-note">{copy.result.emptyNote}</p>
       </section>
     );
   }
 
   const candidate = result.route_status === "candidate_path";
   const sameRoom = result.route_status === "same_room";
-  const assessment = assessmentCopy(result.simulation_assessment);
+  const assessment = assessmentCopy(result.simulation_assessment, language);
   const visibleLegs = expanded ? result.legs : result.legs.slice(0, 5);
   const sourceIds = [
     ...new Set([
@@ -147,22 +146,30 @@ export default function RouteResult({ result, loading, error }: Props) {
   ];
 
   return (
-    <section className="result-panel" aria-live="polite" aria-label="路线结果">
+    <section
+      className="result-panel"
+      aria-live="polite"
+      aria-label={copy.result.emptyLabel}
+    >
       <div className="result-panel-header result-headed">
         <div>
-          <span className="eyebrow">路线评估结果</span>
-          <h2>{routeTitle(result)}</h2>
+          <span className="eyebrow">{copy.result.resultEyebrow}</span>
+          <h2>{routeTitle(result, language)}</h2>
         </div>
         <span
           className={`status-chip ${candidate ? "status-candidate" : sameRoom ? "status-same" : "status-limited"}`}
         >
-          {candidate ? "候选路线" : sameRoom ? "同一教室" : "资料不足"}
+          {candidate
+            ? copy.result.candidateChip
+            : sameRoom
+              ? copy.result.sameChip
+              : copy.result.insufficientChip}
         </span>
       </div>
 
       <div className="endpoint-line">
         <div>
-          <span>上一堂课</span>
+          <span>{copy.result.origin}</span>
           <strong>
             {result.from_endpoint.venue
               ? venueLabel(result.from_endpoint.venue)
@@ -171,7 +178,7 @@ export default function RouteResult({ result, loading, error }: Props) {
         </div>
         <ArrowRight size={20} aria-hidden="true" />
         <div>
-          <span>下一堂课</span>
+          <span>{copy.result.destination}</span>
           <strong>
             {result.to_endpoint.venue
               ? venueLabel(result.to_endpoint.venue)
@@ -186,26 +193,31 @@ export default function RouteResult({ result, loading, error }: Props) {
           <>
             <div className="time-summary">
               <div className="time-primary">
-                <span>按假设估算的移动时间</span>
+                <span>{copy.result.travelTime}</span>
                 <strong>
                   {formatMinuteRange(
                     result.model_time_min_seconds,
                     result.model_time_max_seconds,
+                    language,
                   )}
                 </strong>
                 <small>
                   {result.model_time_min_seconds}–
-                  {result.model_time_max_seconds} 秒 · 未经实测校准
+                  {result.model_time_max_seconds} {copy.result.uncalibrated}
                 </small>
               </div>
               <div className="time-meta">
                 <div>
-                  <span>课间时长</span>
-                  <strong>{result.gap_minutes ?? "—"} 分钟</strong>
+                  <span>{copy.result.breakTime}</span>
+                  <strong>
+                    {result.gap_minutes ?? "—"} {copy.time.minute}
+                  </strong>
                 </div>
                 <div>
-                  <span>安全余量</span>
-                  <strong>{formatSeconds(result.buffer_seconds)}</strong>
+                  <span>{copy.result.buffer}</span>
+                  <strong>
+                    {formatSeconds(result.buffer_seconds, language)}
+                  </strong>
                 </div>
               </div>
             </div>
@@ -217,15 +229,17 @@ export default function RouteResult({ result, loading, error }: Props) {
               )}
               <div>
                 <strong>{assessment.label}</strong>
-                <p>{assessment.detail} 该判断不是准时到达保证。</p>
+                <p>
+                  {assessment.detail} {copy.result.notGuarantee}
+                </p>
               </div>
             </div>
             {result.step_free_status === "unconfirmed_candidate" && (
               <div className="access-warning">
                 <ShieldAlert size={19} aria-hidden="true" />
                 <p>
-                  <strong>无台阶状态未确认。</strong>
-                  此模式仅排除已知台阶；未知路段仍保留。
+                  <strong>{copy.result.stepWarning}</strong>
+                  {copy.result.stepWarningDetail}
                 </p>
               </div>
             )}
@@ -236,10 +250,11 @@ export default function RouteResult({ result, loading, error }: Props) {
         <div className="same-room-box">
           <CheckCircle2 size={26} aria-hidden="true" />
           <div>
-            <strong>两堂课使用同一个场地编号</strong>
+            <strong>{copy.result.sameHeading}</strong>
             <p>
-              无需教室间移动；仍保留 {formatSeconds(result.buffer_seconds)}{" "}
-              的课前准备余量。这不等于无障碍路线已核验。
+              {copy.result.sameBefore}{" "}
+              {formatSeconds(result.buffer_seconds, language)}{" "}
+              {copy.result.sameAfter}
             </p>
           </div>
         </div>
@@ -250,27 +265,32 @@ export default function RouteResult({ result, loading, error }: Props) {
           <AlertCircle size={26} aria-hidden="true" />
           <div>
             <strong>
-              {reasonCopy[result.reason ?? ""] ??
-                "当前资料无法建立可靠的候选路径。"}
+              {copy.reason[result.reason as keyof typeof copy.reason] ??
+                copy.result.insufficientFallback}
             </strong>
-            <p>资料不足不表示现实中无法到达。此状态不提供移动时间估算。</p>
+            <p>{copy.result.insufficientDetail}</p>
           </div>
         </div>
       )}
 
       {result.ordinary_alternative && (
         <div className="alternative-box">
-          <span className="alternative-label">仅供对照 · 普通模式</span>
-          <h3>存在普通候选路线</h3>
+          <span className="alternative-label">
+            {copy.result.alternativeLabel}
+          </span>
+          <h3>{copy.result.alternativeTitle}</h3>
           <p>
-            估算{" "}
+            {copy.result.alternativeEstimated}{" "}
             {formatMinuteRange(
               result.ordinary_alternative.time_min_seconds,
               result.ordinary_alternative.time_max_seconds,
+              language,
             )}
-            ，包含 {result.ordinary_alternative.known_step_legs} 段已知台阶、
+            {language === "en" ? ", " : "，"}
+            {result.ordinary_alternative.known_step_legs}{" "}
+            {copy.result.alternativeKnown}{" "}
             {result.ordinary_alternative.unknown_step_legs}{" "}
-            段台阶未知。它不满足当前所选模式。
+            {copy.result.alternativeUnknown}
           </p>
         </div>
       )}
@@ -279,46 +299,66 @@ export default function RouteResult({ result, loading, error }: Props) {
         <div className="route-detail">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">路线分段</span>
-              <h3>候选路径明细</h3>
+              <span className="eyebrow">{copy.result.legsEyebrow}</span>
+              <h3>{copy.result.legsTitle}</h3>
             </div>
-            <span className="section-count">{result.legs.length} 段</span>
+            <span className="section-count">
+              {result.legs.length} {copy.result.segment}
+            </span>
           </div>
-          <p className="section-intro">
-            这是根据资料整理的节点序列，不是可直接导航的地图路线。
-          </p>
+          <p className="section-intro">{copy.result.legsIntro}</p>
           <ol className="leg-list">
             {visibleLegs.map((leg) => (
               <li key={leg.edge_id} className="leg-item">
                 <span className="leg-marker" aria-hidden="true" />
                 <div className="leg-content">
                   <div className="leg-title">
-                    <strong>{leg.from_node_name ?? leg.from_node_id}</strong>
+                    <strong>
+                      {localizeNodeName(
+                        leg.from_node_name ?? leg.from_node_id,
+                        language,
+                      )}
+                    </strong>
                     <ArrowRight size={15} aria-hidden="true" />
-                    <strong>{leg.to_node_name ?? leg.to_node_id}</strong>
+                    <strong>
+                      {localizeNodeName(
+                        leg.to_node_name ?? leg.to_node_id,
+                        language,
+                      )}
+                    </strong>
                   </div>
                   <div className="leg-tags">
-                    <span>{edgeCopy[leg.edge_type] ?? leg.edge_type}</span>
+                    <span>
+                      {copy.edge[leg.edge_type as keyof typeof copy.edge] ??
+                        leg.edge_type}
+                    </span>
                     <span
                       className={
                         leg.has_steps === "unknown" ? "tag-warning" : ""
                       }
                     >
-                      {stepCopy[leg.has_steps] ?? leg.has_steps}
+                      {copy.steps[leg.has_steps as keyof typeof copy.steps] ??
+                        leg.has_steps}
                     </span>
                     <span>
-                      {evidenceCopy[leg.evidence_status] ?? leg.evidence_status}
+                      {copy.evidence[
+                        leg.evidence_status as keyof typeof copy.evidence
+                      ] ?? leg.evidence_status}
                     </span>
-                    {leg.lift_wait_applied && <span>含候梯时间</span>}
+                    {leg.lift_wait_applied && (
+                      <span>{copy.result.waitIncluded}</span>
+                    )}
                   </div>
                   <div className="leg-foot">
                     <span>
-                      估算 {formatSeconds(leg.time_min_seconds)}–
-                      {formatSeconds(leg.time_max_seconds)}
+                      {copy.result.estimated}{" "}
+                      {formatSeconds(leg.time_min_seconds, language)}–
+                      {formatSeconds(leg.time_max_seconds, language)}
                     </span>
                     {leg.source_id && (
                       <span>
-                        证据 {splitSourceIds(leg.source_id).join("、")}
+                        {copy.result.evidenceId}{" "}
+                        {splitSourceIds(leg.source_id).join(", ")}
                       </span>
                     )}
                   </div>
@@ -338,7 +378,11 @@ export default function RouteResult({ result, loading, error }: Props) {
                 className={expanded ? "flipped" : ""}
                 aria-hidden="true"
               />
-              {expanded ? "收起分段" : `查看全部 ${result.legs.length} 段`}
+              {expanded
+                ? copy.result.collapse
+                : interpolate(copy.result.showAll, {
+                    count: result.legs.length,
+                  })}
             </button>
           )}
         </div>
@@ -347,27 +391,33 @@ export default function RouteResult({ result, loading, error }: Props) {
       <div className="evidence-section">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">证据与边界</span>
-            <h3>如何理解这次结果</h3>
+            <span className="eyebrow">{copy.result.evidenceEyebrow}</span>
+            <h3>{copy.result.evidenceTitle}</h3>
           </div>
           <BookOpen size={21} aria-hidden="true" />
         </div>
         <div className="evidence-note">
           <Layers3 size={18} aria-hidden="true" />
           <p>
-            当前查询使用 <strong>{modeCopy[result.mode].title}</strong>
-            ；时间模型为 <strong>{result.model_id}</strong>
-            。路径上的场地与连接证据强度可能不同。
+            {copy.result.currentMode}
+            {language === "en" ? " " : ""}
+            <strong>{copy.mode[result.mode].title}</strong>
+            {language === "en" ? "; " : "；"}
+            {copy.result.timeModel}
+            {language === "en" ? " " : ""}
+            <strong>{result.model_id}</strong>
+            {language === "en" ? ". " : "。"}
+            {copy.result.evidenceVaries}
           </p>
         </div>
         <ul className="disclaimer-list">
           {result.disclaimers.map((item) => (
-            <li key={item}>{translateDisclaimer(item)}</li>
+            <li key={item}>{translateDisclaimer(item, language)}</li>
           ))}
         </ul>
         {sourceIds.length > 0 && (
           <div className="source-block">
-            <h4>涉及的资料来源</h4>
+            <h4>{copy.result.sourcesTitle}</h4>
             <div className="source-list">
               {sourceIds.map((id) => {
                 const entry = sources[id];
@@ -375,13 +425,15 @@ export default function RouteResult({ result, loading, error }: Props) {
                   <div className="source-item" key={id}>
                     <span className="source-id">{id}</span>
                     <div>
-                      <strong>{entry?.title ?? "来源登记"}</strong>
+                      <strong>
+                        {entry?.title ?? copy.result.sourceFallback}
+                      </strong>
                       <small>
                         {entry?.verification_status === "checked"
-                          ? "已核对来源登记"
+                          ? copy.result.checked
                           : entry?.verification_status === "indexed_only"
-                            ? "仅核对公开索引，原 PDF 待复核"
-                            : "请查看来源登记的证据说明"}
+                            ? copy.result.indexed
+                            : copy.result.sourceUnknown}
                       </small>
                     </div>
                     {entry?.url && (
@@ -389,7 +441,10 @@ export default function RouteResult({ result, loading, error }: Props) {
                         href={entry.url}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`打开 ${id} ${entry.title}`}
+                        aria-label={interpolate(copy.result.openSource, {
+                          id,
+                          title: entry.title,
+                        })}
                       >
                         <ExternalLink size={18} aria-hidden="true" />
                       </a>
@@ -398,9 +453,7 @@ export default function RouteResult({ result, loading, error }: Props) {
                 );
               })}
             </div>
-            <p className="source-hint">
-              来源链接对应原始资料；具体路段的证据强度请结合上方分段标签判断。
-            </p>
+            <p className="source-hint">{copy.result.sourceHint}</p>
           </div>
         )}
       </div>

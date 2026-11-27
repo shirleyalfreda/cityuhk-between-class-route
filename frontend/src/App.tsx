@@ -13,7 +13,9 @@ import {
 import { ApiError, getRoute, getVenue } from "./api";
 import VenueCombobox from "./components/VenueCombobox";
 import RouteResult from "./components/RouteResult";
-import { examples, modeCopy } from "./content";
+import { examples } from "./content";
+import { defaultLanguage, getCopy, interpolate, languageOptions } from "./i18n";
+import type { Language } from "./i18n";
 import type { RouteMode, RouteResult as RouteData, Venue } from "./types";
 
 function minutesBetween(from: string, to: string) {
@@ -29,10 +31,14 @@ function minutesBetween(from: string, to: string) {
   return toHour * 60 + toMinute - (fromHour * 60 + fromMinute);
 }
 
-function errorMessage(error: unknown) {
-  return error instanceof ApiError
-    ? error.message
-    : "查询时发生意外错误，请稍后重试。";
+function errorMessage(error: unknown, language: Language) {
+  const copy = getCopy(language).errors;
+  if (!(error instanceof ApiError)) return copy.unexpected;
+  if (error.status === 0) return copy.connection;
+  if (error.status === 503) return copy.loading;
+  if (error.status === 422) return copy.invalid;
+  if (error.status === 404) return copy.notFound;
+  return interpolate(copy.http, { status: error.status });
 }
 
 function HeroIllustration() {
@@ -110,6 +116,16 @@ function HeroIllustration() {
 }
 
 export default function App() {
+  const [language, setLanguage] = useState<Language>(() => {
+    try {
+      const stored = window.localStorage.getItem("cityuhk-route-language");
+      return languageOptions.some((option) => option.value === stored)
+        ? (stored as Language)
+        : defaultLanguage;
+    } catch {
+      return defaultLanguage;
+    }
+  });
   const [fromVenue, setFromVenue] = useState<Venue | null>(null);
   const [toVenue, setToVenue] = useState<Venue | null>(null);
   const [fromTime, setFromTime] = useState("11:50");
@@ -117,40 +133,52 @@ export default function App() {
   const [mode, setMode] = useState<RouteMode>("ordinary");
   const [result, setResult] = useState<RouteData | null>(null);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [formError, setFormError] = useState("");
+  const [error, setError] = useState<unknown>(null);
+  const [formError, setFormError] = useState<"venues" | "time" | null>(null);
   const requestRef = useRef<AbortController | null>(null);
 
   useEffect(() => () => requestRef.current?.abort(), []);
 
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = getCopy(language).meta.title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", getCopy(language).meta.description);
+    try {
+      window.localStorage.setItem("cityuhk-route-language", language);
+    } catch {
+      // The page still works when browser storage is unavailable.
+    }
+  }, [language]);
+
   const gapMinutes = minutesBetween(fromTime, toTime);
+  const copy = getCopy(language);
 
   function clearResult() {
     requestRef.current?.abort();
     setLoading(false);
     setResult(null);
-    setError("");
-    setFormError("");
+    setError(null);
+    setFormError(null);
   }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!fromVenue || !toVenue) {
-      setFormError("请从场地目录中分别选择上一堂课和下一堂课的教室。");
+      setFormError("venues");
       return;
     }
     if (gapMinutes === null || gapMinutes < 0) {
-      setFormError(
-        "下一堂课的开始时间不能早于上一堂课的结束时间；当前仅支持同一天的课间。",
-      );
+      setFormError("time");
       return;
     }
     requestRef.current?.abort();
     const controller = new AbortController();
     requestRef.current = controller;
-    setFormError("");
+    setFormError(null);
     setResult(null);
-    setError("");
+    setError(null);
     setLoading(true);
     try {
       const data = await getRoute(
@@ -162,7 +190,7 @@ export default function App() {
       );
       if (!controller.signal.aborted) setResult(data);
     } catch (cause) {
-      if (!controller.signal.aborted) setError(errorMessage(cause));
+      if (!controller.signal.aborted) setError(cause);
     } finally {
       if (!controller.signal.aborted) setLoading(false);
     }
@@ -193,7 +221,7 @@ export default function App() {
       );
       if (!controller.signal.aborted) setResult(data);
     } catch (cause) {
-      if (!controller.signal.aborted) setError(errorMessage(cause));
+      if (!controller.signal.aborted) setError(cause);
     } finally {
       if (!controller.signal.aborted) setLoading(false);
     }
@@ -203,13 +231,13 @@ export default function App() {
     <div className="app-shell">
       <div className="utility-bar">
         <div className="container utility-content">
-          <span>City University of Hong Kong · Student project</span>
-          <span>DSC5003 · Database Application Development</span>
+          <span>{copy.header.student}</span>
+          <span>{copy.header.course}</span>
         </div>
       </div>
       <header className="site-header">
         <div className="container header-inner">
-          <a className="brand" href="#top" aria-label="返回课间路线评估顶部">
+          <a className="brand" href="#top" aria-label={copy.header.backTop}>
             <span className="brand-mark" aria-hidden="true">
               <span />
               <span />
@@ -219,40 +247,52 @@ export default function App() {
               <strong>
                 CityUHK <em>Class Routes</em>
               </strong>
-              <small>课间路线与赶课评估</small>
+              <small>{copy.header.brandSubtitle}</small>
             </span>
           </a>
-          <nav aria-label="页面导航">
-            <a href="#planner">路线评估</a>
-            <a href="#method">资料与方法</a>
-            <a href="#about">项目说明</a>
+          <nav aria-label={copy.header.navLabel}>
+            <a href="#planner">{copy.header.planner}</a>
+            <a href="#method">{copy.header.method}</a>
+            <a href="#about">{copy.header.about}</a>
           </nav>
-          <span className="header-badge">课程项目原型</span>
+          <label className="language-switcher">
+            <span className="sr-only">{copy.header.language}</span>
+            <select
+              aria-label={copy.header.language}
+              value={language}
+              onChange={(event) => setLanguage(event.target.value as Language)}
+            >
+              {languageOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <span className="header-badge">{copy.header.badge}</span>
         </div>
       </header>
 
       <main id="top">
-        <div className="container breadcrumb" aria-label="当前位置">
+        <div className="container breadcrumb" aria-label={copy.header.location}>
           <span>CityUHK</span>
           <ChevronRight size={15} aria-hidden="true" />
-          <span>课间路线评估</span>
+          <span>{copy.header.planner}</span>
         </div>
         <section className="hero">
           <div className="container hero-inner">
             <div className="hero-copy">
               <span className="hero-kicker">
-                <span className="kicker-dot" /> BETWEEN-CLASS ROUTE PLANNER
+                <span className="kicker-dot" /> {copy.hero.kicker}
               </span>
               <h1>
-                下一堂课，
+                {copy.hero.firstLine}
                 <br />
-                <span>这段路有把握吗？</span>
+                <span>{copy.hero.secondLine}</span>
               </h1>
-              <p>
-                以城大教学场地与有来源的候选路网为依据，比较课间时间与路线估算。看清资料能够说明什么，也看清尚未确认的地方。
-              </p>
+              <p>{copy.hero.description}</p>
               <a className="hero-link" href="#planner">
-                开始评估 <ArrowRight size={18} aria-hidden="true" />
+                {copy.hero.action} <ArrowRight size={18} aria-hidden="true" />
               </a>
             </div>
             <HeroIllustration />
@@ -262,25 +302,26 @@ export default function App() {
         <section id="planner" className="planner-section container">
           <div className="section-lead">
             <div>
-              <span className="eyebrow">PLAN YOUR NEXT CLASS</span>
-              <h2>课间路线评估</h2>
-              <p>输入相邻两堂课的教室与时间，系统会返回当前证据支持的结果。</p>
+              <span className="eyebrow">{copy.form.eyebrow}</span>
+              <h2>{copy.header.planner}</h2>
+              <p>{copy.form.sectionIntro}</p>
             </div>
             <span className="prototype-note">
-              <Info size={17} aria-hidden="true" /> 非官方导航服务
+              <Info size={17} aria-hidden="true" /> {copy.header.unofficial}
             </span>
           </div>
           <div className="planner-grid">
             <aside className="form-panel" aria-labelledby="form-title">
               <div className="form-panel-heading">
-                <span className="eyebrow">输入课间安排</span>
-                <h3 id="form-title">从教室到教室</h3>
-                <p>请选择场地目录中的教室，避免相同房号产生歧义。</p>
+                <span className="eyebrow">{copy.form.eyebrow}</span>
+                <h3 id="form-title">{copy.form.title}</h3>
+                <p>{copy.form.intro}</p>
               </div>
               <form onSubmit={submit} noValidate>
                 <VenueCombobox
-                  label="上一堂课的教室"
-                  hint="可输入 LI-1503、楼宇代码或房号"
+                  label={copy.form.origin}
+                  hint={copy.form.originHint}
+                  language={language}
                   value={fromVenue}
                   invalid={Boolean(formError && !fromVenue)}
                   onChange={(value) => {
@@ -289,8 +330,9 @@ export default function App() {
                   }}
                 />
                 <VenueCombobox
-                  label="下一堂课的教室"
-                  hint="从搜索结果中选择准确场地"
+                  label={copy.form.destination}
+                  hint={copy.form.destinationHint}
+                  language={language}
                   value={toVenue}
                   invalid={Boolean(formError && !toVenue)}
                   onChange={(value) => {
@@ -301,11 +343,11 @@ export default function App() {
                 <div className="time-group">
                   <div className="time-heading">
                     <Clock3 size={18} aria-hidden="true" />
-                    <strong>课间时间</strong>
+                    <strong>{copy.form.timeHeading}</strong>
                   </div>
                   <div className="time-inputs">
                     <label>
-                      上一堂课结束
+                      {copy.form.endTime}
                       <input
                         type="time"
                         value={fromTime}
@@ -316,7 +358,7 @@ export default function App() {
                       />
                     </label>
                     <label>
-                      下一堂课开始
+                      {copy.form.startTime}
                       <input
                         type="time"
                         value={toTime}
@@ -330,18 +372,18 @@ export default function App() {
                   <div
                     className={`gap-display ${gapMinutes !== null && gapMinutes < 0 ? "gap-invalid" : ""}`}
                   >
-                    <span>可用课间</span>
+                    <span>{copy.form.available}</span>
                     <strong>
                       {gapMinutes !== null && gapMinutes >= 0
-                        ? `${gapMinutes} 分钟`
-                        : "请调整时间"}
+                        ? `${gapMinutes} ${copy.time.minute}`
+                        : copy.form.adjustTime}
                     </strong>
                   </div>
                 </div>
                 <fieldset className="mode-fieldset">
-                  <legend>路线模式</legend>
+                  <legend>{copy.form.modeLegend}</legend>
                   <div className="mode-options">
-                    {(Object.keys(modeCopy) as RouteMode[]).map((key) => (
+                    {(Object.keys(copy.mode) as RouteMode[]).map((key) => (
                       <label
                         key={key}
                         className={`mode-option ${mode === key ? "selected" : ""}`}
@@ -358,8 +400,8 @@ export default function App() {
                         />
                         <span className="radio-visual" aria-hidden="true" />
                         <span>
-                          <strong>{modeCopy[key].title}</strong>
-                          <small>{modeCopy[key].detail}</small>
+                          <strong>{copy.mode[key].title}</strong>
+                          <small>{copy.mode[key].detail}</small>
                         </span>
                       </label>
                     ))}
@@ -367,7 +409,9 @@ export default function App() {
                 </fieldset>
                 {formError && (
                   <p className="form-error" role="alert">
-                    {formError}
+                    {formError === "venues"
+                      ? copy.form.missingVenues
+                      : copy.form.invalidTime}
                   </p>
                 )}
                 <button
@@ -376,16 +420,14 @@ export default function App() {
                   disabled={loading}
                 >
                   <SearchCheck size={20} aria-hidden="true" />
-                  {loading ? "正在评估…" : "评估课间路线"}
+                  {loading ? copy.form.submitting : copy.form.submit}
                 </button>
-                <p className="form-note">
-                  系统使用模型假设估算时间，不提供实时升降机状态或准时保证。
-                </p>
+                <p className="form-note">{copy.form.note}</p>
               </form>
               <div className="examples">
                 <div className="examples-heading">
-                  <span>快速试用</span>
-                  <small>来自仓库 demo_cases.json</small>
+                  <span>{copy.form.examples}</span>
+                  <small>{copy.form.examplesSource}</small>
                 </div>
                 <div className="example-list">
                   {examples.map((example) => (
@@ -396,8 +438,8 @@ export default function App() {
                       onClick={() => loadExample(example)}
                     >
                       <span>
-                        <strong>{example.title}</strong>
-                        <small>{example.detail}</small>
+                        <strong>{copy.examples[example.id].title}</strong>
+                        <small>{copy.examples[example.id].detail}</small>
                       </span>
                       <ChevronRight size={18} aria-hidden="true" />
                     </button>
@@ -405,7 +447,12 @@ export default function App() {
                 </div>
               </div>
             </aside>
-            <RouteResult result={result} loading={loading} error={error} />
+            <RouteResult
+              result={result}
+              loading={loading}
+              error={error ? errorMessage(error, language) : ""}
+              language={language}
+            />
           </div>
         </section>
 
@@ -413,49 +460,39 @@ export default function App() {
           <div className="container">
             <div className="method-top">
               <div>
-                <span className="eyebrow">UNDERSTAND THE EVIDENCE</span>
-                <h2>资料与方法</h2>
+                <span className="eyebrow">{copy.method.eyebrow}</span>
+                <h2>{copy.method.title}</h2>
               </div>
-              <p>
-                每个结果都保留来源与不确定性。场地被收录，不代表它已经具备完整的可计算路线。
-              </p>
+              <p>{copy.method.intro}</p>
             </div>
             <div className="method-cards">
               <article>
                 <span className="method-icon">
                   <MapPin size={24} />
                 </span>
-                <h3>场地目录</h3>
-                <p>
-                  从已整理的城大教学场地中搜索教室；结果保留楼宇代码、场地编号及来源。
-                </p>
+                <h3>{copy.method.directory}</h3>
+                <p>{copy.method.directoryBody}</p>
               </article>
               <article>
                 <span className="method-icon">
                   <Compass size={24} />
                 </span>
-                <h3>候选路网</h3>
-                <p>
-                  由有来源的节点和连接段构成。路径连续也不代表每一处门口和当前通行状态都已确认。
-                </p>
+                <h3>{copy.method.graph}</h3>
+                <p>{copy.method.graphBody}</p>
               </article>
               <article>
                 <span className="method-icon">
                   <Clock3 size={24} />
                 </span>
-                <h3>时间模型</h3>
-                <p>
-                  按各路段的假设时间区间求和，并与课间时长和独立的安全余量比较。
-                </p>
+                <h3>{copy.method.model}</h3>
+                <p>{copy.method.modelBody}</p>
               </article>
             </div>
             <div className="method-callout">
               <ShieldCheck size={24} aria-hidden="true" />
               <div>
-                <strong>无台阶候选 ≠ 已确认无障碍</strong>
-                <p>
-                  “排除已知台阶”模式仍保留台阶状态未知的路段。只有每段都有相应官方证据时，才会返回已确认无台阶候选。
-                </p>
+                <strong>{copy.method.warning}</strong>
+                <p>{copy.method.warningBody}</p>
               </div>
             </div>
           </div>
@@ -466,20 +503,16 @@ export default function App() {
             <Database size={28} aria-hidden="true" />
           </div>
           <div>
-            <span className="eyebrow">ABOUT THIS PROJECT</span>
-            <h2>为课程作业建立的研究原型</h2>
-            <p>
-              本工具属于 DSC5003 Track 1 小组项目。当前界面通过场地搜索和路线
-              API
-              评估用户输入的相邻课堂；全校课程表查询尚未接入。演示案例来自项目仓库中的样本，不代表个人真实课表。
-            </p>
+            <span className="eyebrow">{copy.about.eyebrow}</span>
+            <h2>{copy.about.title}</h2>
+            <p>{copy.about.body}</p>
           </div>
           <a
             href="https://www.cityu.edu.hk/visit/way-finding-system-on-campus"
             target="_blank"
             rel="noreferrer"
           >
-            查看城大导览资料 <ArrowRight size={17} aria-hidden="true" />
+            {copy.about.link} <ArrowRight size={17} aria-hidden="true" />
           </a>
         </section>
       </main>
@@ -487,12 +520,10 @@ export default function App() {
         <div className="container footer-inner">
           <div>
             <strong>CityUHK Class Routes</strong>
-            <span>DSC5003 · 课程项目原型</span>
+            <span>{copy.footer.project}</span>
           </div>
-          <p>
-            本页面不是香港城市大学官方服务。出行前请以学校最新公布的信息及现场情况为准。
-          </p>
-          <a href="#top">返回顶部 ↑</a>
+          <p>{copy.footer.notice}</p>
+          <a href="#top">{copy.footer.top}</a>
         </div>
       </footer>
     </div>

@@ -2,6 +2,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown, LoaderCircle, MapPin, Search } from "lucide-react";
 import { searchVenues } from "../api";
 import { venueLabel } from "../content";
+import { getCopy, interpolate } from "../i18n";
+import type { Language } from "../i18n";
 import type { Venue } from "../types";
 
 interface Props {
@@ -10,6 +12,7 @@ interface Props {
   value: Venue | null;
   onChange: (value: Venue | null) => void;
   invalid?: boolean;
+  language: Language;
 }
 
 export default function VenueCombobox({
@@ -18,7 +21,9 @@ export default function VenueCombobox({
   value,
   onChange,
   invalid,
+  language,
 }: Props) {
+  const copy = getCopy(language).venue;
   const id = useId();
   const listId = `${id}-list`;
   const [query, setQuery] = useState(value ? venueLabel(value) : "");
@@ -29,7 +34,7 @@ export default function VenueCombobox({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const connectedCount = items.filter((venue) => venue.node_id).length;
   const visibleItems =
@@ -49,7 +54,7 @@ export default function VenueCombobox({
     if (!open) return;
     const controller = new AbortController();
     setLoading(true);
-    setError("");
+    setError(false);
     const timer = window.setTimeout(
       () => {
         searchVenues(value ? "" : query.trim(), controller.signal)
@@ -61,7 +66,7 @@ export default function VenueCombobox({
             if (cause instanceof DOMException && cause.name === "AbortError")
               return;
             setItems([]);
-            setError("无法读取场地目录，请检查后端服务。");
+            setError(true);
           })
           .finally(() => {
             if (!controller.signal.aborted) setLoading(false);
@@ -104,7 +109,7 @@ export default function VenueCombobox({
           aria-invalid={invalid || undefined}
           autoComplete="off"
           value={query}
-          placeholder="搜索楼宇、教室或场地编号"
+          placeholder={copy.placeholder}
           onFocus={() => setOpen(true)}
           onBlur={() => window.setTimeout(() => setOpen(false), 120)}
           onChange={(event) => {
@@ -143,7 +148,7 @@ export default function VenueCombobox({
         <button
           type="button"
           className="combobox-toggle"
-          aria-label={`显示${label}选项`}
+          aria-label={interpolate(copy.showOptions, { label })}
           onClick={() => {
             setOpen((current) => !current);
             inputRef.current?.focus();
@@ -155,16 +160,17 @@ export default function VenueCombobox({
           <div className="suggestion-panel">
             <div className="suggestion-heading">
               <span>
-                <Search size={14} aria-hidden="true" /> 场地目录
+                <Search size={14} aria-hidden="true" /> {copy.directory}
               </span>
               <small>
-                {query.trim() && !value ? "匹配" : "目录共"} {items.length} 间
+                {query.trim() && !value ? copy.matches : copy.total}{" "}
+                {items.length} {copy.rooms}
               </small>
             </div>
             <div
               className="coverage-tabs"
               role="tablist"
-              aria-label="场地覆盖范围"
+              aria-label={copy.coverageLabel}
             >
               <button
                 type="button"
@@ -176,7 +182,7 @@ export default function VenueCombobox({
                   setActive(-1);
                 }}
               >
-                已接入路网 {connectedCount}
+                {copy.connected} {connectedCount}
               </button>
               <button
                 type="button"
@@ -188,23 +194,29 @@ export default function VenueCombobox({
                   setActive(-1);
                 }}
               >
-                全部场地 {items.length}
+                {copy.all} {items.length}
               </button>
             </div>
-            <div id={listId} role="listbox" aria-label={`${label}搜索结果`}>
+            <div
+              id={listId}
+              role="listbox"
+              aria-label={interpolate(copy.results, { label })}
+            >
               {loading && (
                 <p className="suggestion-message">
-                  <LoaderCircle size={16} className="spin" /> 正在搜索…
+                  <LoaderCircle size={16} className="spin" /> {copy.searching}
                 </p>
               )}
               {!loading && error && (
-                <p className="suggestion-message error-text">{error}</p>
+                <p className="suggestion-message error-text">
+                  {copy.networkError}
+                </p>
               )}
               {!loading && !error && visibleItems.length === 0 && (
                 <p className="suggestion-message">
                   {coverageFilter === "connected" && items.length > 0
-                    ? "该搜索下没有已接入路网的场地，可切换“全部场地”查看。"
-                    : "未找到匹配场地，请尝试楼宇代码或房号。"}
+                    ? copy.noConnected
+                    : copy.noMatches}
                 </p>
               )}
               {!loading &&
@@ -225,23 +237,19 @@ export default function VenueCombobox({
                       <small>{venue.venue_id}</small>
                     </span>
                     <em className={venue.node_id ? "coverage-ready" : ""}>
-                      {venue.node_id ? "已接入路网" : "仅有场地资料"}
+                      {venue.node_id ? copy.connectedBadge : copy.directoryOnly}
                     </em>
                   </button>
                 ))}
             </div>
             {!loading && !error && visibleItems.length > 0 && (
-              <div className="suggestion-footer">
-                已接入路网只表示存在候选节点，不保证两间教室之间有连续路线。
-              </div>
+              <div className="suggestion-footer">{copy.coverageNote}</div>
             )}
           </div>
         )}
       </div>
       <p className="field-hint">
-        {value && !value.node_id
-          ? "该场地仅有目录资料，尚未接入候选路网；仍可选择并查看资料不足结果。"
-          : hint}
+        {value && !value.node_id ? copy.unmappedHint : hint}
       </p>
     </div>
   );
