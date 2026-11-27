@@ -19,8 +19,8 @@ def test_health_reports_counts_and_model(client):
     assert body["time_status"] == "simulation_only_uncalibrated"
     assert "live_lift_status" in body
     assert body["counts"]["venues"] == 133
-    assert body["counts"]["nodes"] == 89
-    assert body["counts"]["edges"] == 171
+    assert body["counts"]["nodes"] == 106
+    assert body["counts"]["edges"] == 205
     assert body["budget_audit"]["checked"] > 0
     assert body["budget_audit"]["mismatch_count"] == len(body["budget_audit"]["mismatches"])
 
@@ -38,6 +38,73 @@ def test_list_venues_supports_text_search_and_building_filter(client):
 def test_exact_reference_ranks_first_in_search(client):
     body = client.get("/api/venues", params={"q": "LI-1503"}).json()
     assert body["venues"][0]["venue_id"] == VENUE_LI_1503
+
+
+@pytest.mark.parametrize(
+    "room,nearby_theatre",
+    [
+        ("YEUNG B4302", "YEUNG LT7"),
+        ("YEUNG G4302", "YEUNG LT11"),
+        ("YEUNG Y4302", "YEUNG LT3"),
+    ],
+)
+def test_documented_yeung_classroom_vicinities_remain_unconfirmed(client, room, nearby_theatre):
+    venue = client.get(f"/api/venues/{room}").json()
+    assert venue["node_id"] is not None
+
+    ordinary = client.get(
+        "/api/route",
+        params={"from": room, "to": nearby_theatre, "mode": "ordinary", "gap_minutes": 10},
+    ).json()
+    assert ordinary["route_status"] == "candidate_path"
+    assert ordinary["model_time_min_seconds"] == 30
+    assert ordinary["model_time_max_seconds"] == 180
+    assert all(leg["has_steps"] == "unknown" for leg in ordinary["legs"])
+    assert "SRC-026" in ordinary["legs"][0]["source_id"]
+
+    confirmed = client.get(
+        "/api/route",
+        params={"from": room, "to": nearby_theatre, "mode": "step_free_confirmed", "gap_minutes": 10},
+    ).json()
+    assert confirmed["route_status"] == "insufficient_data"
+    assert confirmed["model_time_min_seconds"] is None
+
+
+@pytest.mark.parametrize(
+    "room,nearby_venue,source_id",
+    [
+        ("YEUNG B4702", "YEUNG LT8", "SRC-026"),
+        ("YEUNG G4702", "YEUNG LT12", "SRC-026"),
+        ("YEUNG P4302", "YEUNG LT15", "SRC-026"),
+        ("YEUNG P4701", "YEUNG LT16", "SRC-026"),
+        ("YEUNG Y4702", "YEUNG LT4", "SRC-026"),
+        ("YEUNG P4703", "YEUNG LT16", "SRC-028"),
+        ("YEUNG P4704", "YEUNG LT16", "SRC-028"),
+        ("YEUNG P1402", "YEUNG LT18", "SRC-029"),
+        ("YEUNG P1615", "YEUNG LT18", "SRC-029"),
+        ("LI 2510", "LI 1507", "SRC-030"),
+        ("LI 3610", "LI 3505", "SRC-006"),
+        ("LI 6603", "LI 3610", "SRC-031"),
+    ],
+)
+def test_new_documented_vicinities_have_only_ordinary_candidate_routes(client, room, nearby_venue, source_id):
+    venue = client.get(f"/api/venues/{room}").json()
+    assert venue["node_id"] is not None
+
+    ordinary = client.get(
+        "/api/route", params={"from": room, "to": nearby_venue, "mode": "ordinary"}
+    ).json()
+    assert ordinary["route_status"] == "candidate_path"
+    assert ordinary["model_time_min_seconds"] > 0
+    assert ordinary["model_time_max_seconds"] >= ordinary["model_time_min_seconds"]
+    assert source_id in ordinary["legs"][0]["source_id"]
+    assert ordinary["legs"][0]["has_steps"] == "unknown"
+
+    confirmed = client.get(
+        "/api/route", params={"from": room, "to": nearby_venue, "mode": "step_free_confirmed"}
+    ).json()
+    assert confirmed["route_status"] == "insufficient_data"
+    assert confirmed["model_time_min_seconds"] is None
 
 
 @pytest.mark.parametrize("reference", ["VEN-0071", "LI-1503", "LI 1503", "li-1503"])

@@ -30,7 +30,7 @@ backend/
 - 松弛：对边 e=(u→v)，`wait = is_lift(e) and not arrived_by_lift`；
   `c_min = t_min(e) + (w_min if wait else 0)`，`c_max = t_max(e) + (w_max if wait else 0)`；
   新状态 `(v, is_lift(e))`，键为三元组 `(max, min, hops)` 字典序。
-- 复杂度 O(E log V)；全图 171 条边，单次查询远低于 1 ms。
+- 复杂度 O(E log V)；当前全图 205 条边，单次查询远低于 1 ms。
 - `other`（复合段）边已含一次假设等候，不再叠加。
 - 正确性说明：由于所有代价非负，首次弹出目标节点任一状态即为最优；回溯 `previous` 得到边序列后，用 `path_from_edges` 以同一 `cost_edges` 函数重算区间，保证返回值与分段显示自洽（测试中断言 `Σ legs == model_time`）。
 

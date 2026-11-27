@@ -1,28 +1,28 @@
 {
   "status": "passed",
-  "reviewed_on": "2026-11-24",
-  "scope": "Local documentary-data handover; not field verification, database import or API integration.",
+  "reviewed_on": "2026-11-27",
+  "scope": "M2 documentary handover plus local M5 extension to 12 more evidence-backed candidate venues; no field verification.",
   "counts": {
     "venues": 133,
     "aliases": 18,
-    "nodes": 89,
-    "directed_edges": 171,
-    "sources_and_leads": 25,
+    "nodes": 106,
+    "directed_edges": 205,
+    "sources_and_leads": 32,
     "coverage_issues": 123,
     "cases": 30
   },
   "node_evidence_counts": {
-    "inferred": 61,
+    "inferred": 78,
     "official": 28
   },
   "edge_evidence_counts": {
-    "inferred": 166,
+    "inferred": 200,
     "not_step_free": 5
   },
   "step_status_counts": {
-    "unknown": 124,
+    "unknown": 156,
     "true": 5,
-    "false": 42
+    "false": 44
   },
   "case_status_counts": {
     "candidate_path": 17,
@@ -34,28 +34,34 @@
     "node_and_edge_foreign_keys": true,
     "all_source_references_registered": true,
     "gap_foreign_keys": true,
+    "non_readme_files_have_no_chinese_characters": true,
+    "venues_identical_to_prior_review": true,
+    "aliases_identical_to_prior_review": true,
+    "new_venue_nodes_and_open_gaps": true,
+    "new_edges_have_evidence_and_unknown_corridor_steps": true,
     "candidate_paths_have_existing_directed_edges": true,
     "candidate_path_model_sums_match_snapshot": true,
     "unknown_route_times_are_null": true,
-    "non_readme_files_have_no_chinese_characters": true,
-    "venues_identical_to_prior_review": true,
-    "aliases_identical_to_prior_review": true
+    "new_ordinary_routes_verified_by_api_tests": true
   },
   "limitations": [
     "No complete confirmed step-free routes are claimed.",
     "Most connections are inferred; static evidence cannot establish live access.",
     "Assumed timing ranges are not measurements or confidence intervals.",
-    "Original evidence attachments are not bundled.",
-    "Supplementary cases are not a verified timetable dataset."
+    "Original evidence attachments are not bundled; source URLs and selected SHA-256 values are registered.",
+    "Supplementary cases are not a verified timetable dataset.",
+    "All 12 newly mapped venues have ordinary candidate paths and open doorway/threshold gaps; historical maps may not reflect current layouts.",
+    "P1402/P1615 use current First Floor designation although the older EE map calls their purple-zone location G/F; L1 service is unverified.",
+    "46 venues have candidate nodes, but only 42 lie in the largest connected component; unmapped venues remain searchable."
   ],
   "sha256": {
-    "coverage_gaps.csv": "bb00da839edb0930e5654a06d81c7b8795d4351866f5470bb9b50bdd0b65df0c",
+    "coverage_gaps.csv": "61159ea8b7f0d487c74e4d8cdab37a41676e4f00372fa22f38f782caad38c67f",
     "demo_cases.json": "9594d36acf8904efd26c1b456b5f4515f764f7ddb203633ef9c227bca67b09f3",
     "field_dictionary.md": "e24d93d29f7c194504b23080b6728fb0c2fe58c450dd090353fd968dfae5861a",
-    "README.md": "c31e8d110e8f00466c7bf2d14ce33ed4c512389561cfc57649f1a305f3640be4",
-    "route_edges.csv": "e3c6b706a950570e5be17d6294530adc1e12ef153d5735516c84875e96d32e27",
-    "route_nodes.csv": "be9b317b417d81a0cb20c16eda9dd2a0d6b5268fdd8347bcf05737f2f8e87b43",
-    "sources.yaml": "7cc7c1e902e29549be07edda00fd3323164bd945190a714ad5fcd2694e980229",
+    "README.md": "50991c12e616449801d3b47f7f858d4c411ba7e05d2094fa0b30c80354c9f677",
+    "route_edges.csv": "bfb728a9d8cc48f5604b5118fb4378d294798690f8a714f688babdbbbb1933d3",
+    "route_nodes.csv": "97c9f6c951ae4548f979bc9907a8072e45d495375593a12cbb5b6419971a600e",
+    "sources.yaml": "eb0c2f95514bfc929b7b8e15845f292ed823ccd96bd7de0ed577d68606f0cb97",
     "time_model.json": "68ee3f788ec927669fcb4c65d6feee8fbde88db25b24cb0c3b5659fd98227432",
     "venues.csv": "52b3c2ea8ff2006c8757a0c0d6939b9050b30edb4ba1f9d8065f1a900324c728",
     "venue_aliases.csv": "6144de2c0eb79a1b7c2e7e29b868b06cf8f3a8d22673cca7353582479c425747"

@@ -23,11 +23,23 @@ export default function VenueCombobox({
   const listId = `${id}-list`;
   const [query, setQuery] = useState(value ? venueLabel(value) : "");
   const [items, setItems] = useState<Venue[]>([]);
+  const [coverageFilter, setCoverageFilter] = useState<"connected" | "all">(
+    "connected",
+  );
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const connectedCount = items.filter((venue) => venue.node_id).length;
+  const visibleItems =
+    coverageFilter === "connected"
+      ? items.filter((venue) => venue.node_id)
+      : query.trim() && !value
+        ? items
+        : [...items].sort(
+            (a, b) => Number(Boolean(b.node_id)) - Number(Boolean(a.node_id)),
+          );
 
   useEffect(() => {
     if (value) setQuery(venueLabel(value));
@@ -36,11 +48,11 @@ export default function VenueCombobox({
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
+    setLoading(true);
+    setError("");
     const timer = window.setTimeout(
       () => {
-        setLoading(true);
-        setError("");
-        searchVenues(value ? value.venue_id : query.trim(), controller.signal)
+        searchVenues(value ? "" : query.trim(), controller.signal)
           .then(({ venues }) => {
             setItems(venues);
             setActive(-1);
@@ -98,6 +110,7 @@ export default function VenueCombobox({
           onChange={(event) => {
             setQuery(event.target.value);
             onChange(null);
+            setCoverageFilter(event.target.value.trim() ? "all" : "connected");
             setOpen(true);
           }}
           onKeyDown={(event) => {
@@ -108,15 +121,22 @@ export default function VenueCombobox({
             if (event.key === "ArrowDown") {
               event.preventDefault();
               setOpen(true);
-              setActive((current) => Math.min(current + 1, items.length - 1));
+              setActive((current) =>
+                Math.min(current + 1, visibleItems.length - 1),
+              );
             }
             if (event.key === "ArrowUp") {
               event.preventDefault();
               setActive((current) => Math.max(current - 1, 0));
             }
-            if (event.key === "Enter" && open && active >= 0 && items[active]) {
+            if (
+              event.key === "Enter" &&
+              open &&
+              active >= 0 &&
+              visibleItems[active]
+            ) {
               event.preventDefault();
-              choose(items[active]);
+              choose(visibleItems[active]);
             }
           }}
         />
@@ -132,51 +152,87 @@ export default function VenueCombobox({
           <ChevronDown size={17} aria-hidden="true" />
         </button>
         {open && (
-          <div
-            className="suggestion-panel"
-            id={listId}
-            role="listbox"
-            aria-label={`${label}搜索结果`}
-          >
+          <div className="suggestion-panel">
             <div className="suggestion-heading">
-              <Search size={14} aria-hidden="true" /> 场地目录
+              <span>
+                <Search size={14} aria-hidden="true" /> 场地目录
+              </span>
+              <small>
+                {query.trim() && !value ? "匹配" : "目录共"} {items.length} 间
+              </small>
             </div>
-            {loading && (
-              <p className="suggestion-message">
-                <LoaderCircle size={16} className="spin" /> 正在搜索…
-              </p>
-            )}
-            {!loading && error && (
-              <p className="suggestion-message error-text">{error}</p>
-            )}
-            {!loading && !error && items.length === 0 && (
-              <p className="suggestion-message">
-                未找到匹配场地，请尝试楼宇代码或房号。
-              </p>
-            )}
-            {!loading &&
-              !error &&
-              items.map((venue, index) => (
-                <button
-                  key={venue.venue_id}
-                  id={`${id}-option-${index}`}
-                  type="button"
-                  role="option"
-                  aria-selected={active === index}
-                  className={`suggestion-item ${active === index ? "is-active" : ""}`}
-                  onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => choose(venue)}
-                >
-                  <span>
-                    <strong>{venueLabel(venue)}</strong>
-                    <small>{venue.venue_id}</small>
-                  </span>
-                  {!venue.node_id && <em>路网资料不足</em>}
-                </button>
-              ))}
-            {!loading && !error && items.length > 0 && (
+            <div
+              className="coverage-tabs"
+              role="tablist"
+              aria-label="场地覆盖范围"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={coverageFilter === "connected"}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => {
+                  setCoverageFilter("connected");
+                  setActive(-1);
+                }}
+              >
+                已接入路网 {connectedCount}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={coverageFilter === "all"}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => {
+                  setCoverageFilter("all");
+                  setActive(-1);
+                }}
+              >
+                全部场地 {items.length}
+              </button>
+            </div>
+            <div id={listId} role="listbox" aria-label={`${label}搜索结果`}>
+              {loading && (
+                <p className="suggestion-message">
+                  <LoaderCircle size={16} className="spin" /> 正在搜索…
+                </p>
+              )}
+              {!loading && error && (
+                <p className="suggestion-message error-text">{error}</p>
+              )}
+              {!loading && !error && visibleItems.length === 0 && (
+                <p className="suggestion-message">
+                  {coverageFilter === "connected" && items.length > 0
+                    ? "该搜索下没有已接入路网的场地，可切换“全部场地”查看。"
+                    : "未找到匹配场地，请尝试楼宇代码或房号。"}
+                </p>
+              )}
+              {!loading &&
+                !error &&
+                visibleItems.map((venue, index) => (
+                  <button
+                    key={venue.venue_id}
+                    id={`${id}-option-${index}`}
+                    type="button"
+                    role="option"
+                    aria-selected={active === index}
+                    className={`suggestion-item ${active === index ? "is-active" : ""}`}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => choose(venue)}
+                  >
+                    <span>
+                      <strong>{venueLabel(venue)}</strong>
+                      <small>{venue.venue_id}</small>
+                    </span>
+                    <em className={venue.node_id ? "coverage-ready" : ""}>
+                      {venue.node_id ? "已接入路网" : "仅有场地资料"}
+                    </em>
+                  </button>
+                ))}
+            </div>
+            {!loading && !error && visibleItems.length > 0 && (
               <div className="suggestion-footer">
-                请从列表选择，避免同名教室混淆
+                已接入路网只表示存在候选节点，不保证两间教室之间有连续路线。
               </div>
             )}
           </div>
@@ -184,7 +240,7 @@ export default function VenueCombobox({
       </div>
       <p className="field-hint">
         {value && !value.node_id
-          ? "该场地已收录，但尚无可用于计算的路网节点。"
+          ? "该场地仅有目录资料，尚未接入候选路网；仍可选择并查看资料不足结果。"
           : hint}
       </p>
     </div>

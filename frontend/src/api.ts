@@ -32,9 +32,27 @@ async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-export function searchVenues(query: string, signal?: AbortSignal) {
-  const params = new URLSearchParams({ q: query, limit: "12" });
-  return getJson<VenueList>(`/api/venues?${params}`, signal);
+export async function searchVenues(query: string, signal?: AbortSignal) {
+  const venues: Venue[] = [];
+  let total = 0;
+  do {
+    const params = new URLSearchParams({
+      q: query,
+      limit: "200",
+      offset: String(venues.length),
+    });
+    const page = await getJson<VenueList>(`/api/venues?${params}`, signal);
+    total = page.total;
+    venues.push(...page.venues);
+    if (page.venues.length === 0) break;
+  } while (venues.length < total);
+  return {
+    count: venues.length,
+    total,
+    limit: venues.length,
+    offset: 0,
+    venues,
+  };
 }
 
 export function getVenue(id: string, signal?: AbortSignal) {

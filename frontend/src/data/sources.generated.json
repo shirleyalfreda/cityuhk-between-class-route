@@ -148,5 +148,47 @@
     "url": "https://www.cityu.edu.hk/fmo/default.aspx?PageID=wayfinding",
     "verification_status": "checked",
     "reliability_notes": "Wayfinding redirects to the general campus page; reviewed online services pages did not expose a complete room-labelled plan download. This does not imply that no internal plans exist."
+  },
+  "SRC-026": {
+    "title": "JUPAS Consultation Day 2026 event schedule - YEUNG 4/F campus map",
+    "url": "https://www.cityu.edu.hk/admo/image/activityschedule_conday2026.pdf",
+    "verification_status": "checked",
+    "reliability_notes": "Downloaded and visually reviewed the 2026 official event map. It labels B4302, G4302, Y4302, B4702, G4702, P4302, P4701 and Y4702 near lecture theatres on YEUNG 4/F. The simplified event map supports candidate vicinity and inferred concourse links, not door, threshold, step or live-access confirmation."
+  },
+  "SRC-027": {
+    "title": "Automatic Door (Access to Lecture Hall / Academic Buildings)",
+    "url": "https://www.cityu.edu.hk/sds/sen/sen_ref/sen_facilities_automatic_door.pdf",
+    "verification_status": "indexed_only",
+    "reliability_notes": "The official historical list states LT3 next to Y4302, LT7 near B4302 and LT11 next to G4302. It corroborates approximate location only. The list does not establish current automatic-door operation, doorway threshold, corridor passability or a complete step-free route."
+  },
+  "SRC-028": {
+    "title": "2019 JUPAS Consultation Day YEUNG 4/F room-labelled map",
+    "url": "https://www.cityu.edu.hk/admo/image/conday/2019_JUPAS_Yeung_Map_final.pdf",
+    "verification_status": "checked",
+    "reliability_notes": "Historical official map visually labels P4703 and P4704 beside P4701/LT16. Current CSC directory confirms these room codes remain listed, but the 2019 map does not prove the 2026 corridor or door layout."
+  },
+  "SRC-029": {
+    "title": "EE Laboratory Location Maps 2024",
+    "url": "https://www.ee.cityu.edu.hk/home/doc/students/EE_Labs_Location_Map_2024.pdf",
+    "verification_status": "checked",
+    "reliability_notes": "Page 2 visually labels P1402, P1615 and purple-zone L1 on the same mapped passage. EE calls the area G/F, while current CSC lists both rooms on First Floor. Historical room use and floor nomenclature require caution; door, threshold and access are not shown."
+  },
+  "SRC-030": {
+    "title": "CAH Departmental Orientation 2023",
+    "url": "https://www.cah.cityu.edu.hk/en/events/2023/orientation_2023",
+    "verification_status": "checked",
+    "reliability_notes": "Official event identifies LI2510 as Wei Hing Lecture Theatre on LI 2/F and recommends Lift 3/4. This supports a candidate theatre-to-lift link only. Historical guidance is not live-access evidence."
+  },
+  "SRC-031": {
+    "title": "Student Orientation 2026: Full-time College of Business",
+    "url": "https://www.cityu.edu.hk/orientation/event/college-school-academy-departmental-orientation/full-time-college-business",
+    "verification_status": "checked",
+    "reliability_notes": "Official event lists LI6603 via Lift 5/6, supporting a candidate connection to the LI 6/F lift bank. It does not establish exact door, corridor status or a complete step-free path."
+  },
+  "SRC-032": {
+    "title": "Introducing New Teaching Venues for Upcoming Semester",
+    "url": "https://www.cityu.edu.hk/its/news-events/news/2025/09/08/introducing-new-teaching-venues-upcoming-semester",
+    "verification_status": "checked",
+    "reliability_notes": "Official 2025 notice confirms P1402 and P1615 became teaching venues. Room placement comes from the older EE map, and current floor listing comes from the CSC directory."
   }
 }

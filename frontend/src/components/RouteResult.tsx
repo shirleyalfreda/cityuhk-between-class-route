@@ -379,7 +379,9 @@ export default function RouteResult({ result, loading, error }: Props) {
                       <small>
                         {entry?.verification_status === "checked"
                           ? "已核对来源登记"
-                          : "请查看来源登记的证据说明"}
+                          : entry?.verification_status === "indexed_only"
+                            ? "仅核对公开索引，原 PDF 待复核"
+                            : "请查看来源登记的证据说明"}
                       </small>
                     </div>
                     {entry?.url && (

@@ -19,7 +19,7 @@
 
 | 模式 | 允许的边 | `step_free_status` |
 | --- | --- | --- |
-| `ordinary`（默认） | 全部 171 条有向边 | `not_assessed` |
+| `ordinary`（默认） | 当前 205 条有向边 | `not_assessed` |
 | `step_free_confirmed` | 每条边须 **同时** `evidence_status=official` 且 `has_steps=false` | `confirmed`（当前数据集中**没有**满足条件的完整路线，实际会返回 `insufficient_data`） |
 | `step_free_candidate` | 排除 `has_steps=true` 及 `stairs`/`escalator`，**保留 unknown** | `unconfirmed_candidate`（须显著标注“未知”，不能给出确认无障碍结论） |
 
