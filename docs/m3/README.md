@@ -4,7 +4,7 @@
 
 | 内容 | 当前路径 |
 | --- | --- |
-| 建表与索引迁移 | `database/1.sql`、`database/2.sql` |
+| 建表与索引、来源状态迁移 | `database/1.sql`、`database/2.sql`、`database/3.sql` |
 | 课程与路网导入 | `scripts/写入数据脚本.py`、`scripts/数据库连接脚本.py` |
 | 查询及性能脚本 | `database/queries/`、`database/generate_synthetic.sql`、`scripts/run_explain.py` |
 | 解析、约束和查询验证 | `tests/test_import_parser.py`、`tests/verify_database.py`、`tests/verify_queries.py` |
@@ -21,13 +21,14 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r backend/requirements.txt -r database/requirements.txt
 createdb cityuhk_demo
 psql -X -v ON_ERROR_STOP=1 -d cityuhk_demo -f database/1.sql
-PGDATABASE=cityuhk_demo PGUSER="$USER" .venv/bin/python scripts/写入数据脚本.py
 psql -X -v ON_ERROR_STOP=1 -d cityuhk_demo -f database/2.sql
+psql -X -v ON_ERROR_STOP=1 -d cityuhk_demo -f database/3.sql
+PGDATABASE=cityuhk_demo PGUSER="$USER" .venv/bin/python scripts/写入数据脚本.py
 PGDATABASE=cityuhk_demo PGUSER="$USER" .venv/bin/python tests/verify_database.py
 PGDATABASE=cityuhk_demo PGUSER="$USER" .venv/bin/python tests/verify_queries.py
 ```
 
-导入器默认读取根目录工作簿与 `data/`；可通过 `M3_WORKBOOK`、`M3_M2_DIR` 覆盖。`1.sql`、`2.sql` 应各在新数据库执行一次。`verify_database.py` 在测试事务中检查失败回滚，并验证重复导入不改变数据；请使用独立的测试库。
+导入器默认读取根目录工作簿与 `data/`；可通过 `M3_WORKBOOK`、`M3_M2_DIR` 覆盖。`1.sql`、`2.sql`、`3.sql` 应各在新数据库执行一次。`3.sql` 将 `indexed_only` 加入来源核对状态约束，以便保留新版来源登记的原始状态。`verify_database.py` 在测试事务中检查失败回滚，并验证重复导入不改变数据；请使用独立的测试库。
 
 路线后端默认直接读 CSV。需要切换到已导入的 PostgreSQL 时设置 `ROUTE_DATA_SOURCE=postgres`、`ROUTE_POSTGRES_DSN`，默认 schema 为 `cityu`。可设置 `CITYU_TEST_DATABASE_DSN` 后运行 `pytest -q`，核对 30 个演示案例的 CSV 与 PostgreSQL 结果一致。数据库中的课程节次尚未通过 `/api/courses` 暴露给前端。
 

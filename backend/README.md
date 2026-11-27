@@ -51,6 +51,8 @@ pip install "psycopg[binary]>=3.1"
 ```
 `ROUTE_POSTGRES_SCHEMA` 默认即为 `cityu`。`PostgresRouteRepository` 只替换四张表的来源；`time_model.json` 与 `sources.yaml` 仍从 `ROUTE_DATA_DIR` 读取（时间参数以该文件为唯一权威）。已用临时 PostgreSQL 库核对 30 个案例与 CSV 模式的状态、时间区间和路径一致。
 
+新版 `data/sources.yaml` 含 `indexed_only` 状态，导入前须按顺序执行 `database/1.sql`、`database/2.sql`、`database/3.sql`。导入与启动命令见仓库根 `README.md`。启动后查看 `/api/health` 的 `loaded_from` 和数据数量；当前 PostgreSQL 仓储在启动时载入场地及路网，单次页面请求不会重新执行这些 SQL。
+
 ## 启动与测试
 见根目录 README「Running the application」。`pytest` 在仓库根执行（`pytest.ini` 已把 `backend/` 加入 `pythonpath`）。
 

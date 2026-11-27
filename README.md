@@ -65,4 +65,27 @@ Run the test suite from the repository root:
 
 M3's migration, importer, example queries, ER diagrams and benchmark records are available as normal files in `database/`, `scripts/`, `tests/` and `docs/m3/`. The original workbook remains at the repository root and the M2 inputs remain in `data/`. See `docs/m3/README.md` for setup and validation commands. The M4 service can read the same route data from CSV (default) or the imported PostgreSQL `cityu` schema.
 
+### PostgreSQL-backed demonstration
+
+For the database-backed demonstration, create a **new** local database and import the current repository data. These commands assume a local PostgreSQL role matching `$USER` and a Unix-domain socket; use your own DSN for a different setup. Run migrations once per new database:
+
+```bash
+.venv/bin/python -m pip install -r backend/requirements.txt -r database/requirements.txt
+createdb cityuhk_demo
+psql -X -v ON_ERROR_STOP=1 -d cityuhk_demo -f database/1.sql
+psql -X -v ON_ERROR_STOP=1 -d cityuhk_demo -f database/2.sql
+psql -X -v ON_ERROR_STOP=1 -d cityuhk_demo -f database/3.sql
+PGDATABASE=cityuhk_demo PGUSER="$USER" .venv/bin/python scripts/写入数据脚本.py
+```
+
+Then start the same FastAPI service with PostgreSQL as its route-data source:
+
+```bash
+ROUTE_DATA_SOURCE=postgres \
+ROUTE_POSTGRES_DSN=postgresql:///cityuhk_demo \
+.venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+The React frontend still calls `/api/venues` and `/api/route`; no database credentials belong in the browser. Check `http://127.0.0.1:8000/api/health` for `loaded_from: postgres:cityu` and the imported counts. For the current data snapshot, expect 133 venues, 106 route nodes and 205 route edges. `CITYU_TEST_DATABASE_DSN=postgresql:///cityuhk_demo .venv/bin/python -m pytest -q tests/test_postgres_integration.py` checks all 30 demo cases against CSV mode. The service loads the database tables at startup, then performs venue search and NetworkX routing in memory; restart it after importing a new data snapshot. The time model and source register remain file-backed.
+
 Course and schedule API endpoints have not yet been implemented. The workbook's meeting patterns and 30 cases are samples for testing, not verified personal timetables.
